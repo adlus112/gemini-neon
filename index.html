@@ -1,0 +1,3614 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GEMINI NEON — 光速重构智能边界 | Liquid Optical Intelligence</title>
+  <meta name="description" content="Gemini Neon 官方发布页 — Apple Liquid Glass 光学交互与毫秒级原生全模态推理架构" />
+
+  <!-- Google Fonts: Space Grotesk, Orbitron, Noto Sans SC, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#040711',
+            deepspace: '#081022',
+            neonCyan: '#00F0FF',
+            neonViolet: '#7B2CBF',
+            neonPink: '#FF2A85',
+            neonEmerald: '#00FFA3',
+            auroraBlue: '#3B82F6',
+            energyWhite: '#F4FAFF'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', '"Orbitron"', '"Noto Sans SC"', 'sans-serif'],
+            tech: ['"Orbitron"', '"Space Grotesk"', 'sans-serif'],
+            sans: ['"Space Grotesk"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #040711;
+      --bg-space: #081022;
+      --neon-cyan: #00F0FF;
+      --neon-violet: #7B2CBF;
+      --neon-pink: #FF2A85;
+      --neon-emerald: #00FFA3;
+      --aurora-blue: #3B82F6;
+      --energy-white: #F4FAFF;
+
+      /* 全局实时联动光谱变量（随 3D 特性展示台与多模态演示台平滑切换） */
+      --active-accent: #00F0FF;
+      --active-accent-rgb: 0, 240, 255;
+      --active-secondary: #7B2CBF;
+      --aurora-dynamic-1: rgba(0, 240, 255, 0.38);
+      --aurora-dynamic-2: rgba(123, 44, 191, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 零延迟铁律：保留原生系统指针，纯原生跟手滚动 */
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--energy-white);
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-obsidian);
+      color: var(--energy-white);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(0, 240, 255, 0.3);
+      color: #ffffff;
+    }
+
+    /* 文字高对比度光学护航：即使明亮极光焦散光团从玻璃下方穿过，白色与浅色文字依然锐利清晰 */
+    .glass-text-guard {
+      text-shadow: 0 2px 14px rgba(3, 5, 10, 0.72);
+    }
+
+    /* ==================== 动态流动极光与焦散光影底景 (Ambient Caustic & Aurora Layer) ==================== */
+    #ambient-aurora-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      mix-blend-mode: screen;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      will-change: transform;
+      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    }
+
+    .aurora-orb-1 {
+      width: 58vw;
+      height: 58vw;
+      max-width: 780px;
+      max-height: 780px;
+      top: -14%;
+      left: -10%;
+      background: radial-gradient(circle, var(--aurora-dynamic-1) 0%, rgba(0, 240, 255, 0.14) 45%, transparent 72%);
+      opacity: 0.42;
+      animation: auroraDriftA 22s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-2 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 720px;
+      max-height: 720px;
+      top: 18%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(255, 42, 133, 0.34) 0%, var(--aurora-dynamic-2) 48%, transparent 72%);
+      opacity: 0.36;
+      animation: auroraDriftB 26s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-3 {
+      width: 60vw;
+      height: 50vw;
+      max-width: 820px;
+      max-height: 680px;
+      bottom: -16%;
+      left: 16%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.35) 0%, rgba(123, 44, 191, 0.22) 50%, transparent 74%);
+      opacity: 0.38;
+      animation: auroraDriftC 24s ease-in-out infinite alternate;
+    }
+
+    .aurora-orb-4 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: 46%;
+      left: 28%;
+      background: radial-gradient(circle, var(--aurora-dynamic-1) 0%, rgba(59, 130, 246, 0.16) 52%, transparent 75%);
+      opacity: 0.30;
+      animation: auroraDriftD 19s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(9vw, 7vh, 0) scale(1.14); }
+    }
+    @keyframes auroraDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-10vw, 11vh, 0) scale(0.92); }
+    }
+    @keyframes auroraDriftC {
+      0% { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(8vw, -9vh, 0) scale(1.12); }
+    }
+    @keyframes auroraDriftD {
+      0% { transform: translate3d(-4vw, -3vh, 0) scale(0.95); }
+      100% { transform: translate3d(6vw, 6vh, 0) scale(1.16); }
+    }
+
+    /* 细密科技坐标网格与极轻微胶片颗粒（纯内联 SVG，零外部链接） */
+    .cyber-grid-bg {
+      background-size: 64px 64px;
+      background-image:
+        linear-gradient(to right, rgba(244, 250, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 250, 255, 0.025) 1px, transparent 1px);
+      mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 92%);
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 92%);
+    }
+
+    .film-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+    }
+
+    /* ==================== APPLE LIQUID GLASS 苹果液态玻璃材质体系 ==================== */
+    .liquid-glass {
+      --gx: 50%;
+      --gy: 50%;
+      --rx: 0deg;
+      --ry: 0deg;
+      --glare-opacity: 0;
+      position: relative;
+      background: linear-gradient(
+        138deg,
+        rgba(255, 255, 255, 0.105) 0%,
+        rgba(255, 255, 255, 0.035) 42%,
+        rgba(14, 24, 48, 0.24) 100%
+      );
+      backdrop-filter: blur(28px) saturate(210%) brightness(1.12);
+      -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.12);
+      border-radius: 1.35rem;
+      /* 顶部与左侧锐利晶莹纯白菲涅尔折射内高光 + 深邃悬浮底影 */
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.50),
+        inset 0 1px 14px rgba(255, 255, 255, 0.14),
+        inset -1px -1px 0 rgba(var(--active-accent-rgb), 0.18),
+        0 24px 56px -14px rgba(2, 6, 18, 0.72);
+      overflow: hidden;
+      transition: box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    /* 支持 ±5° 3D 透视物理微倾的交互玻璃卡片 */
+    .liquid-tilt {
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      will-change: transform;
+    }
+
+    /* 45° 倾斜曲面玻璃反光扫光带 (Curved Specular Glare) */
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(
+          380px circle at var(--gx) var(--gy),
+          rgba(255, 255, 255, 0.16),
+          rgba(var(--active-accent-rgb), 0.10) 35%,
+          transparent 68%
+        ),
+        linear-gradient(
+          135deg,
+          transparent 26%,
+          rgba(255, 255, 255, 0.11) 46%,
+          rgba(255, 255, 255, 0.22) 50%,
+          rgba(var(--active-accent-rgb), 0.12) 54%,
+          transparent 72%
+        );
+      background-position: 0 0, calc((var(--gx) - 50%) * 0.6) calc((var(--gy) - 50%) * 0.6);
+      opacity: var(--glare-opacity, 0);
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 苹果式菲涅尔边缘色散折射光边（左上纯白高光过渡至右下青/紫/粉色散） */
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(255, 255, 255, 0.16) 32%,
+        rgba(var(--active-accent-rgb), 0.55) 68%,
+        rgba(255, 42, 133, 0.62) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.78;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
+
+    .liquid-glass:hover::after {
+      opacity: 1;
+    }
+
+    /* 选中态液态玻璃卡片（用于左侧 3D 特性选择卡） */
+    .feature-select-card.is-active {
+      background: linear-gradient(
+        138deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(var(--active-accent-rgb), 0.10) 48%,
+        rgba(14, 24, 48, 0.34) 100%
+      );
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 1px 18px rgba(var(--active-accent-rgb), 0.22),
+        0 22px 50px -12px rgba(2, 6, 18, 0.8),
+        0 0 32px -6px rgba(var(--active-accent-rgb), 0.32);
+    }
+
+    /* 脉冲触发时的卡片扫光反馈动画 */
+    @keyframes cardPulseSweep {
+      0% { transform: translateX(-120%) skewX(-25deg); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateX(220%) skewX(-25deg); opacity: 0; }
+    }
+    .pulse-sweep-flash::before {
+      opacity: 1 !important;
+      animation: cardPulseSweep 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==================== 液态水滴胶囊控件与高光按钮 (.liquid-pill / .liquid-cta) ==================== */
+    .liquid-pill {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(12, 22, 44, 0.35) 100%);
+      backdrop-filter: blur(24px) saturate(200%) brightness(1.1);
+      -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(1.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.58),
+        inset 0 -1px 2px rgba(var(--active-accent-rgb), 0.2),
+        0 10px 30px -6px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  background 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    .liquid-pill:hover {
+      transform: translateY(-1px) scale(1.018);
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.8),
+        inset 0 0 14px rgba(var(--active-accent-rgb), 0.24),
+        0 14px 34px -6px rgba(var(--active-accent-rgb), 0.28);
+    }
+
+    .liquid-pill.is-toggled {
+      background: linear-gradient(145deg, rgba(var(--active-accent-rgb), 0.32), rgba(255, 255, 255, 0.14));
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.85),
+        0 0 26px rgba(var(--active-accent-rgb), 0.42);
+    }
+
+    /* 主推高折射液态水滴发光按钮 */
+    .liquid-cta-primary {
+      position: relative;
+      background: linear-gradient(135deg, #FFFFFF 0%, #99F9FF 35%, #00F0FF 75%, #67E8F9 100%);
+      color: #030712;
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(0, 130, 170, 0.35),
+        0 12px 36px -4px rgba(0, 240, 255, 0.52);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .liquid-cta-primary:hover {
+      transform: translateY(-1.5px) scale(1.025);
+      filter: brightness(1.05);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        0 16px 46px -2px rgba(0, 240, 255, 0.72);
+    }
+
+    /* 主标题光学光谱折射文字 */
+    .neon-prism-title {
+      background: linear-gradient(135deg, #FFFFFF 18%, #A5F8FF 44%, #00F0FF 64%, #D8B4FE 84%, #FF5CA8 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 28px rgba(0, 240, 255, 0.26));
+    }
+
+    /* 赛博文字解码时的轻微色散闪动 */
+    .chromatic-flash {
+      text-shadow: -2px 0 rgba(0, 240, 255, 0.85), 2px 0 rgba(255, 42, 133, 0.85);
+    }
+
+    /* 章节切换横向霓虹光束扫描线 */
+    .section-light-sweep {
+      position: relative;
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+      overflow: hidden;
+    }
+
+    .section-light-sweep .sweep-beam {
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--active-accent), #ffffff, var(--neon-pink), transparent);
+      box-shadow: 0 0 18px var(--active-accent);
+    }
+
+    /* Preloader 开场加载遮罩 */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 50%, #0B1630 0%, #040711 74%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      will-change: opacity;
+    }
+
+    #main-viewport {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* 3D 展示舞台手势指针提示 */
+    #features-3d-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+    #features-3d-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* 滚动引导光束动画 */
+    @keyframes scrollPulse {
+      0% { transform: translateY(-100%); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translateY(200%); opacity: 0; }
+    }
+    .scroll-line-runner {
+      animation: scrollPulse 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    /* 模拟终端光标闪烁 */
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .terminal-caret {
+      display: inline-block;
+      width: 8px;
+      height: 1.05em;
+      vertical-align: text-bottom;
+      background: var(--active-accent);
+      box-shadow: 0 0 10px var(--active-accent);
+      animation: caretBlink 0.9s infinite;
+    }
+
+    /* 模式切换液态模糊消融过渡 */
+    .pulse-stage-transition {
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pulse-stage-hidden {
+      opacity: 0;
+      transform: scale(0.97) translateY(6px);
+      filter: blur(10px);
+    }
+
+    /* 极细定制滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040711;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.6);
+    }
+
+    /* 无障碍减少动态效果回退 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .aurora-orb {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-neonCyan/30">
+
+  <!-- ==================== 1. 开场跃迁加载转场 (Preloader Warp) ==================== -->
+  <div id="preloader" aria-label="Liquid Optical Core Calibration">
+    <div class="relative flex items-center justify-center w-52 h-52 mb-8">
+      <svg class="w-full h-full -rotate-90" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1.2" />
+        <circle id="preloader-ring-outer" cx="80" cy="80" r="70" fill="none" stroke="url(#preloadGrad)" stroke-width="2.4"
+                stroke-dasharray="440" stroke-dashoffset="440" stroke-linecap="round" />
+        <circle cx="80" cy="80" r="54" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="4 6" class="origin-center animate-spin" style="animation-duration: 10s;" />
+        <defs>
+          <linearGradient id="preloadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="40%" stop-color="#00F0FF" />
+            <stop offset="75%" stop-color="#7B2CBF" />
+            <stop offset="100%" stop-color="#FF2A85" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <span class="font-mono text-[10px] tracking-[0.28em] text-neonCyan/90 uppercase mb-1">OPTICAL SYNC</span>
+        <div class="font-tech text-4xl font-bold tracking-wider text-white">
+          <span id="preloader-percent">00</span><span class="text-lg text-neonCyan">%</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <div id="preloader-status" class="font-mono text-xs tracking-[0.24em] text-slate-300 uppercase">
+        BAKING LIQUID GLASS CAUSTICS...
+      </div>
+      <div class="w-48 h-[2px] bg-white/15 rounded-full overflow-hidden">
+        <div id="preloader-bar" class="h-full w-0 bg-gradient-to-r from-white via-neonCyan to-neonPink shadow-[0_0_12px_#00F0FF]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 全局背景层：Three.js 光学场景 + 流动极光焦散层 + 坐标网格 ==================== -->
+  <canvas id="neon-webgl-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- 动态流动极光与焦散光影底景（让前景所有液态玻璃卡片具备充沛的彩色折射光源） -->
+  <div id="ambient-aurora-layer" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+    <div class="aurora-orb aurora-orb-4"></div>
+  </div>
+
+  <div class="fixed inset-0 cyber-grid-bg pointer-events-none z-[2]"></div>
+  <div class="fixed inset-0 film-grain pointer-events-none z-[3]"></div>
+
+  <!-- ==================== 3. 四角极简 HUD 科技遥测指示层 ==================== -->
+  <aside aria-hidden="true" class="fixed inset-0 pointer-events-none z-40 hidden md:block font-mono text-[11px] tracking-widest text-slate-300/80 select-none glass-text-guard">
+    <div class="fixed top-6 left-7 flex items-center gap-2.5">
+      <span class="w-2 h-2 border border-white/70 rotate-45"></span>
+      <span id="hud-coords">SYS.VEC // X:0500 Y:0500</span>
+    </div>
+    <div class="fixed top-6 right-7 flex items-center gap-2">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--active-accent);"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: var(--active-accent);"></span>
+      </span>
+      <span>LATENCY: <strong id="hud-latency" class="text-white font-normal">12ms</strong> // NEON ENGINE ONLINE</span>
+    </div>
+    <div class="fixed bottom-6 left-7 flex items-center gap-2.5">
+      <span style="color: var(--active-accent);">[TOPOLOGY]</span>
+      <span id="hud-morph-state" class="text-slate-200">01 // LIQUID OPTICAL CORE</span>
+    </div>
+    <div class="fixed bottom-6 right-7 flex items-center gap-3">
+      <span>SCROLL.DEPTH</span>
+      <div class="w-20 h-[3px] bg-white/15 rounded-full overflow-hidden">
+        <div id="hud-scroll-bar" class="h-full w-0" style="background-color: var(--active-accent);"></div>
+      </div>
+      <span id="hud-scroll-pct" class="text-white w-9 text-right">000%</span>
+    </div>
+  </aside>
+
+  <!-- ==================== 4. 顶部悬浮苹果液态玻璃胶囊导航栏 ==================== -->
+  <header class="fixed top-4 sm:top-5 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
+    <nav class="pointer-events-auto liquid-pill flex items-center justify-between gap-4 md:gap-8 px-4 md:px-6 py-2.5 rounded-full max-w-4xl w-full">
+      <!-- 发光几何棱镜 Logo -->
+      <a href="#hero-section" data-nav-link class="magnetic flex items-center gap-2.5 group">
+        <div class="relative w-8 h-8 flex items-center justify-center">
+          <svg viewBox="0 0 36 36" class="w-8 h-8 overflow-visible">
+            <defs>
+              <linearGradient id="neonLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="40%" stop-color="#00F0FF" />
+                <stop offset="80%" stop-color="#7B2CBF" />
+                <stop offset="100%" stop-color="#FF2A85" />
+              </linearGradient>
+            </defs>
+            <polygon points="18,2 33,18 18,34 3,18" fill="rgba(255,255,255,0.1)" stroke="url(#neonLogoGrad)" stroke-width="1.6" class="group-hover:rotate-90 transition-transform duration-500 origin-center" />
+            <polygon points="18,8 27,18 18,28 9,18" fill="url(#neonLogoGrad)" opacity="0.9" />
+            <circle cx="18" cy="18" r="2.4" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-1.5 glass-text-guard">
+          <span class="font-display font-bold tracking-wider text-sm md:text-base text-white">GEMINI</span>
+          <span class="font-tech text-[11px] font-bold tracking-[0.2em] px-2 py-0.5 rounded-full bg-white/15 text-neonCyan border border-white/30">NEON</span>
+        </div>
+      </a>
+
+      <!-- 导航锚点 -->
+      <div class="hidden md:flex items-center gap-7 text-xs font-medium tracking-wider text-slate-100 glass-text-guard">
+        <a href="#features-section" data-nav-link class="magnetic hover:text-neonCyan transition-colors py-1">3D 硬件架构</a>
+        <a href="#pulse-section" data-nav-link class="magnetic hover:text-neonCyan transition-colors py-1">多模态脉冲</a>
+        <a href="#benchmark-section" data-nav-link class="magnetic hover:text-neonCyan transition-colors py-1">性能遥测</a>
+        <a href="#api-section" data-nav-link class="magnetic hover:text-neonCyan transition-colors py-1">极速 API</a>
+      </div>
+
+      <!-- 液态水滴「立即体验」CTA + 移动端折叠菜单按钮 -->
+      <div class="flex items-center gap-2">
+        <a href="#footer-cta" data-nav-link class="magnetic liquid-cta-primary inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider">
+          <span>立即体验</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+        <button type="button" id="btn-mobile-nav" aria-label="打开导航菜单" class="md:hidden liquid-pill flex items-center justify-center w-8 h-8 rounded-full text-white">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 移动端液态玻璃导航面板 -->
+    <div id="mobile-nav-drawer" class="pointer-events-auto hidden md:hidden absolute top-16 left-4 right-4 p-4 liquid-glass flex-col gap-2 text-sm font-medium text-white glass-text-guard">
+      <a href="#features-section" data-nav-link class="relative z-10 px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>3D 光学架构舞台</span><span class="font-mono text-[10px] text-neonCyan">01</span>
+      </a>
+      <a href="#pulse-section" data-nav-link class="relative z-10 px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>多模态神经脉冲</span><span class="font-mono text-[10px] text-neonPink">02</span>
+      </a>
+      <a href="#benchmark-section" data-nav-link class="relative z-10 px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>性能基准遥测</span><span class="font-mono text-[10px] text-purple-300">03</span>
+      </a>
+      <a href="#api-section" data-nav-link class="relative z-10 px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>极速 API 接入</span><span class="font-mono text-[10px] text-neonEmerald">04</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 主内容视口 ==================== -->
+  <main id="main-viewport">
+
+    <!-- ==================== 5. HERO 首屏（液态玻璃折射核心 + 三层高冲击粒子场 + 点击球面冲击波） ==================== -->
+    <section id="hero-section" class="relative w-full min-h-[100svh] flex items-center justify-center overflow-hidden select-none">
+      <!-- 穿越核心时的径向光学折射遮罩 -->
+      <div id="warp-radial-overlay" class="pointer-events-none absolute inset-0 opacity-0 z-10"
+           style="background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.26) 0%, rgba(0,240,255,0.22) 28%, rgba(123,44,191,0.16) 55%, transparent 75%);"></div>
+
+      <!-- 穿越核心状态提示胶囊 -->
+      <div id="warp-hud-badge" class="pointer-events-none absolute z-20 px-4 flex flex-col items-center gap-2 opacity-0 scale-90 text-center">
+        <span class="liquid-pill font-mono text-[10px] sm:text-[11px] tracking-[0.28em] text-white uppercase px-4 py-1.5 rounded-full">
+          OPTICAL WARP // REFRACTING THROUGH NEON CORE
+        </span>
+      </div>
+
+      <!-- Hero 核心前景内容 -->
+      <div id="hero-content" class="relative z-20 max-w-5xl mx-auto px-5 sm:px-6 pt-24 pb-20 sm:pb-16 text-center flex flex-col items-center glass-text-guard">
+        <!-- 顶部液态水滴徽章 -->
+        <div class="hero-stagger liquid-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-6 sm:mb-8 max-w-full">
+          <span class="w-2 h-2 shrink-0 rounded-full bg-neonCyan shadow-[0_0_12px_#00F0FF]"></span>
+          <span class="font-mono text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.22em] text-white/95 uppercase truncate">
+            GEMINI NEON 2.5 // LIQUID OPTICAL ARCHITECTURE · 点击背景释放能量脉冲
+          </span>
+        </div>
+
+        <!-- 居中超大光谱折射主标题 -->
+        <h1 class="hero-stagger font-display font-bold tracking-tight leading-[1.06] mb-5 sm:mb-6">
+          <span data-scramble="GEMINI NEON" class="block font-tech text-[2.6rem] sm:text-7xl md:text-8xl lg:text-[6.4rem] neon-prism-title tracking-wider mb-2.5 sm:mb-3">
+            GEMINI NEON
+          </span>
+          <span data-scramble="光速重构智能边界" class="block text-xl sm:text-4xl md:text-5xl text-white font-medium tracking-wide">
+            光速重构智能边界
+          </span>
+        </h1>
+
+        <!-- 副标题 -->
+        <p class="hero-stagger max-w-2xl text-xs sm:text-base md:text-lg text-slate-100/90 leading-relaxed font-normal mb-8 sm:mb-10 px-1">
+          融合高折射光学稀疏激活架构与全模态统一语义流，以 <span class="text-neonCyan font-mono font-semibold">12ms</span> 瞬时首字响应、百万级零衰减全息上下文与深度自主规划，开启下一代实时神经计算纪元。
+        </p>
+
+        <!-- 液态水滴双 CTA 按钮 -->
+        <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 w-full max-w-xs sm:max-w-none sm:w-auto">
+          <a href="#pulse-section" id="btn-launch-pulse" class="magnetic liquid-cta-primary group inline-flex items-center justify-center gap-3 px-8 py-3.5 sm:py-4 rounded-full font-semibold text-sm tracking-wider w-full sm:w-auto">
+            <span>启动实时交互</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </a>
+
+          <button type="button" id="btn-open-whitepaper" class="magnetic liquid-pill inline-flex items-center justify-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full text-white text-sm font-medium tracking-wider w-full sm:w-auto">
+            <svg class="w-4 h-4 text-neonCyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>阅读技术白皮书</span>
+          </button>
+        </div>
+
+        <!-- 核心遥测速览微指标（包裹在通透液态玻璃底座内） -->
+        <div class="hero-stagger liquid-glass liquid-tilt data-interactive-glass mt-10 sm:mt-14 px-6 sm:px-12 py-5 grid grid-cols-3 gap-4 sm:gap-12 text-center w-full max-w-xl">
+          <div class="relative z-10">
+            <div class="font-mono text-lg sm:text-2xl font-semibold text-white">12<span class="text-neonCyan text-xs sm:text-sm ml-0.5">ms</span></div>
+            <div class="font-mono text-[9px] sm:text-[11px] tracking-wider text-slate-200/80 uppercase mt-1">TTFT 首字响应</div>
+          </div>
+          <div class="relative z-10 border-x border-white/15 px-2 sm:px-6">
+            <div class="font-mono text-lg sm:text-2xl font-semibold text-white">485<span class="text-neonPink text-xs sm:text-sm ml-0.5">tok/s</span></div>
+            <div class="font-mono text-[9px] sm:text-[11px] tracking-wider text-slate-200/80 uppercase mt-1">高并发吞吐</div>
+          </div>
+          <div class="relative z-10">
+            <div class="font-mono text-lg sm:text-2xl font-semibold text-white">2.0<span class="text-purple-300 text-xs sm:text-sm ml-0.5">M</span></div>
+            <div class="font-mono text-[9px] sm:text-[11px] tracking-wider text-slate-200/80 uppercase mt-1">全模态上下文</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部动态滚动引导线 -->
+      <div id="hero-scroll-cue" class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 pointer-events-none glass-text-guard">
+        <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.28em] text-slate-200/85 uppercase">SCROLL TO REFRACT</span>
+        <div class="w-[1.5px] h-8 sm:h-11 bg-white/20 overflow-hidden relative rounded-full">
+          <div class="w-full h-1/2 bg-gradient-to-b from-transparent via-white to-neonCyan scroll-line-runner"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 横向霓虹光束扫屏分割线 01 -->
+    <div class="section-light-sweep"><div class="sweep-beam"></div></div>
+
+    <!-- ==================== 6. 核心特性区：左侧液态玻璃交互列表 + 右侧独立实时 3D 实物物理反馈舞台 ==================== -->
+    <section id="features-section" class="relative py-24 md:py-32 px-5 sm:px-6 max-w-7xl mx-auto">
+      <!-- 章节头部 -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6 glass-text-guard">
+        <div>
+          <div class="font-mono text-xs tracking-[0.28em] uppercase mb-3 flex items-center gap-2" style="color: var(--active-accent);">
+            <span class="inline-block w-2 h-2 rounded-full" style="background-color: var(--active-accent);"></span>
+            <span data-scramble="01 // TACTILE 3D HARDWARE & OPTICAL ARCHITECTURE">01 // TACTILE 3D HARDWARE &amp; OPTICAL ARCHITECTURE</span>
+          </div>
+          <h2 data-scramble="四大光学神经模组 · 实时 3D 物理检视" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            四大光学神经模组 · 实时 3D 物理检视
+          </h2>
+        </div>
+        <p class="max-w-md text-sm text-slate-200/85 leading-relaxed">
+          点击左侧任意核心特性切换 3D 精密实物模型；支持在右侧光学舱内直接拖拽 360° 检视、展开「爆炸拆解视图」或激发「能量脉冲」。
+        </p>
+      </div>
+
+      <!-- 左右双端联动舞台 (桌面端 5:7 分栏，移动端上下堆叠) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- 左侧 5 列：4 张液态玻璃特性交互选择卡 -->
+        <div class="lg:col-span-5 flex flex-col gap-4" role="tablist" aria-label="3D Hardware Architecture Modules">
+
+          <!-- 特性卡 01：3D 光子芯片模组 -->
+          <button type="button" data-feature-idx="0" class="feature-select-card is-active liquid-glass liquid-tilt data-interactive-glass text-left p-5 sm:p-6 w-full group">
+            <div class="relative z-10 glass-text-guard">
+              <div class="flex items-center justify-between gap-3 mb-2.5">
+                <span class="font-mono text-[10px] tracking-[0.22em] text-neonCyan uppercase px-2.5 py-0.5 rounded-full bg-neonCyan/15 border border-neonCyan/40">
+                  MODULE 01 // PHOTONIC DIE
+                </span>
+                <span id="feat-metric-0" class="font-mono text-xs font-semibold text-neonCyan">485.2 tok/s</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1.5 group-hover:text-neonCyan transition-colors">
+                超低延迟瞬时响应
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-200/85 leading-relaxed">
+                硅基光子互连基板搭配悬浮液态玻璃散热封盖，投机光子解码实现 12ms 首字流式输出与全双工零迟滞交互。
+              </p>
+            </div>
+          </button>
+
+          <!-- 特性卡 02：3D 光学色散三棱镜 -->
+          <button type="button" data-feature-idx="1" class="feature-select-card liquid-glass liquid-tilt data-interactive-glass text-left p-5 sm:p-6 w-full group">
+            <div class="relative z-10 glass-text-guard">
+              <div class="flex items-center justify-between gap-3 mb-2.5">
+                <span class="font-mono text-[10px] tracking-[0.22em] text-neonPink uppercase px-2.5 py-0.5 rounded-full bg-neonPink/15 border border-neonPink/40">
+                  MODULE 02 // DISPERSION PRISM
+                </span>
+                <span id="feat-metric-1" class="font-mono text-xs font-semibold text-neonPink">4-IN-1 LATENT</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1.5 group-hover:text-neonPink transition-colors">
+                原生全模态融合
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-200/85 leading-relaxed">
+                文本、4K 视频、原生音频与代码库四束异构能量流穿过高折射厚壁玻璃三棱镜，在统一语义流形内零损折射对齐。
+              </p>
+            </div>
+          </button>
+
+          <!-- 特性卡 03：3D 精密陀螺仪星盘 -->
+          <button type="button" data-feature-idx="2" class="feature-select-card liquid-glass liquid-tilt data-interactive-glass text-left p-5 sm:p-6 w-full group">
+            <div class="relative z-10 glass-text-guard">
+              <div class="flex items-center justify-between gap-3 mb-2.5">
+                <span class="font-mono text-[10px] tracking-[0.22em] text-purple-300 uppercase px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40">
+                  MODULE 03 // NEURAL ASTROLABE
+                </span>
+                <span id="feat-metric-2" class="font-mono text-xs font-semibold text-purple-300">94.8% AIME</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1.5 group-hover:text-purple-300 transition-colors">
+                高密度深度推理
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-200/85 leading-relaxed">
+                三层钛金属与玻璃同心万向环精密交错运转，驱动中央多面体量子核完成长链条多分支自验证回溯推演。
+              </p>
+            </div>
+          </button>
+
+          <!-- 特性卡 04：3D 磁吸模块化魔方核心 -->
+          <button type="button" data-feature-idx="3" class="feature-select-card liquid-glass liquid-tilt data-interactive-glass text-left p-5 sm:p-6 w-full group">
+            <div class="relative z-10 glass-text-guard">
+              <div class="flex items-center justify-between gap-3 mb-2.5">
+                <span class="font-mono text-[10px] tracking-[0.22em] text-neonEmerald uppercase px-2.5 py-0.5 rounded-full bg-neonEmerald/15 border border-neonEmerald/40">
+                  MODULE 04 // MAGNETIC MATRIX
+                </span>
+                <span id="feat-metric-3" class="font-mono text-xs font-semibold text-neonEmerald">27-NODE SANDBOX</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1.5 group-hover:text-neonEmerald transition-colors">
+                自主 Agent 闭环执行
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-200/85 leading-relaxed">
+                3×3×3 共 27 颗黑曜石钛金属与液态玻璃微模块动态重组，并行调度沙箱终端、代码重构与自动化回归测试。
+              </p>
+            </div>
+          </button>
+
+        </div>
+
+        <!-- 右侧 7 列：独立实时 Three.js 3D 实物物理反馈展示舱 -->
+        <div class="lg:col-span-7 lg:sticky lg:top-24">
+          <div id="features-stage-pod" class="liquid-glass data-interactive-glass relative flex flex-col justify-between min-h-[460px] sm:min-h-[540px] p-5 sm:p-6">
+
+            <!-- 切换模型时的光学闪光层 -->
+            <div id="stage-optical-flash" class="pointer-events-none absolute inset-0 z-20 opacity-0 bg-gradient-to-tr from-neonCyan/30 via-white/40 to-neonPink/30 transition-opacity duration-300"></div>
+
+            <!-- 舞台顶部 HUD 状态栏 -->
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-white/15 glass-text-guard">
+              <div class="flex items-center gap-2.5">
+                <span id="stage-status-dot" class="w-2.5 h-2.5 rounded-full bg-neonCyan shadow-[0_0_12px_#00F0FF]"></span>
+                <span id="stage-model-code" class="font-mono text-xs font-semibold tracking-wider text-white">
+                  SPEC // PHOTONIC CHIP MODULE v2.5
+                </span>
+              </div>
+              <div class="flex items-center gap-2 font-mono text-[11px] text-slate-200/90">
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20">
+                  ⟳ 360° 自由拖拽检视
+                </span>
+                <span id="stage-assembly-state" class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-neonCyan">
+                  LOCKED ASSEMBLY
+                </span>
+              </div>
+            </div>
+
+            <!-- 独立实时 3D 实物渲染画布 -->
+            <div class="relative z-10 flex-1 w-full h-[310px] sm:h-[370px] my-2 flex items-center justify-center">
+              <canvas id="features-3d-canvas" class="w-full h-full block rounded-xl"></canvas>
+            </div>
+
+            <!-- 舞台底部控制舱：爆炸拆解视图 + 触发能量脉冲 + 实时硬件遥测读数 -->
+            <div class="relative z-10 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-text-guard">
+              <!-- 遥测参数读数 -->
+              <div class="grid grid-cols-2 gap-4 font-mono text-xs">
+                <div>
+                  <div class="text-[10px] text-slate-300/75 uppercase">OPTICAL MATERIAL</div>
+                  <div id="stage-telemetry-mat" class="text-white font-medium mt-0.5">Liquid Quartz + Ti-6Al-4V</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-slate-300/75 uppercase">LIVE TELEMETRY</div>
+                  <div id="stage-telemetry-val" class="text-neonCyan font-semibold mt-0.5">TTFT 11.8ms · 485 tok/s</div>
+                </div>
+              </div>
+
+              <!-- 两大核心物理交互按钮 + 复位 -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="btn-explode-view" class="magnetic liquid-pill px-4 py-2 rounded-full font-mono text-xs font-medium text-white flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-neonCyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                  </svg>
+                  <span id="explode-btn-label">爆炸拆解视图</span>
+                </button>
+
+                <button type="button" id="btn-trigger-pulse" class="magnetic liquid-cta-primary px-4 py-2 rounded-full font-mono text-xs font-semibold flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <span>触发能量脉冲</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 横向霓虹光束扫屏分割线 02 -->
+    <div class="section-light-sweep"><div class="sweep-beam"></div></div>
+
+    <!-- ==================== 7. 交互式 “Neon Pulse” 多模态能力演示台 ==================== -->
+    <section id="pulse-section" class="relative py-24 md:py-32 px-5 sm:px-6 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-14 gap-6 glass-text-guard">
+        <div>
+          <div class="font-mono text-xs tracking-[0.28em] uppercase mb-3 flex items-center gap-2" style="color: var(--active-accent);">
+            <span class="inline-block w-2 h-2 rounded-full" style="background-color: var(--active-accent);"></span>
+            <span data-scramble="02 // NEON PULSE INTERACTIVE CONSOLE">02 // NEON PULSE INTERACTIVE CONSOLE</span>
+          </div>
+          <h2 data-scramble="多模态神经脉冲演示台" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            多模态神经脉冲演示台
+          </h2>
+        </div>
+        <p class="max-w-md text-sm text-slate-200/85 leading-relaxed">
+          点击切换不同模态引擎，实时体验流式推理输出，并观察全局液态玻璃极光背景与 3D 光学核心的同步色散响应。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+        <!-- 左侧液态水滴模式切换器 -->
+        <div class="lg:col-span-4 liquid-glass data-interactive-glass relative flex flex-col gap-3 p-3" id="pulse-tabs-container">
+          <!-- 滑动液态水滴高亮指示块 -->
+          <div id="pulse-tab-indicator" class="pointer-events-none absolute left-3 right-3 top-3 h-[84px] rounded-xl liquid-pill transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-[3]"
+               style="background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(0,240,255,0.16)); border-color: rgba(255,255,255,0.5);"></div>
+
+          <button type="button" data-mode="logic" class="pulse-mode-btn magnetic relative z-10 text-left px-5 py-4 rounded-xl transition-colors flex items-center gap-4 glass-text-guard">
+            <div class="w-10 h-10 rounded-lg bg-neonCyan/20 border border-white/30 flex items-center justify-center text-neonCyan shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-semibold text-white text-base">深度逻辑推演</div>
+              <div class="font-mono text-[11px] text-slate-200/80 mt-0.5">CYAN SPECTRUM // 思维链自验证</div>
+            </div>
+          </button>
+
+          <button type="button" data-mode="vision" class="pulse-mode-btn magnetic relative z-10 text-left px-5 py-4 rounded-xl transition-colors flex items-center gap-4 glass-text-guard">
+            <div class="w-10 h-10 rounded-lg bg-neonPink/20 border border-white/30 flex items-center justify-center text-neonPink shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-semibold text-white text-base">实时视觉理解</div>
+              <div class="font-mono text-[11px] text-slate-200/80 mt-0.5">PRISM PINK // 空间几何与物理感知</div>
+            </div>
+          </button>
+
+          <button type="button" data-mode="code" class="pulse-mode-btn magnetic relative z-10 text-left px-5 py-4 rounded-xl transition-colors flex items-center gap-4 glass-text-guard">
+            <div class="w-10 h-10 rounded-lg bg-purple-500/25 border border-white/30 flex items-center justify-center text-purple-200 shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-semibold text-white text-base">闪电代码生成</div>
+              <div class="font-mono text-[11px] text-slate-200/80 mt-0.5">QUANTUM VIOLET // WebGL 着色器合成</div>
+            </div>
+          </button>
+
+          <button type="button" data-mode="audio" class="pulse-mode-btn magnetic relative z-10 text-left px-5 py-4 rounded-xl transition-colors flex items-center gap-4 glass-text-guard">
+            <div class="w-10 h-10 rounded-lg bg-neonEmerald/20 border border-white/30 flex items-center justify-center text-neonEmerald shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-semibold text-white text-base">语音流式交互</div>
+              <div class="font-mono text-[11px] text-slate-200/80 mt-0.5">AURORA EMERALD // 情感韵律原生合成</div>
+            </div>
+          </button>
+
+          <div class="relative z-10 mt-auto pt-3 px-3 pb-1 flex items-center justify-between border-t border-white/15 font-mono text-[11px] text-slate-200/80 glass-text-guard">
+            <span>AURORA SYNC</span>
+            <span id="pulse-theme-readout" class="text-neonCyan font-semibold">#00F0FF // ACTIVE</span>
+          </div>
+        </div>
+
+        <!-- 右侧液态玻璃模拟终端窗口 -->
+        <div class="lg:col-span-8 liquid-glass liquid-tilt data-interactive-glass flex flex-col justify-between min-h-[450px]">
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-white/15 bg-slate-950/35 glass-text-guard">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-neonPink/90"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-300/90"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-neonEmerald/90"></span>
+              <span id="pulse-terminal-title" class="ml-3 font-mono text-xs text-white">
+                neon://engine/deep-reasoning-v2.5
+              </span>
+            </div>
+            <div class="flex items-center gap-4 font-mono text-[11px]">
+              <span class="text-slate-200">TTFT: <strong id="pulse-ttft" class="text-white">11ms</strong></span>
+              <span class="text-slate-200">SPEED: <strong id="pulse-speed" style="color: var(--active-accent);">492 tok/s</strong></span>
+              <button type="button" id="btn-replay-pulse" class="magnetic liquid-pill px-3 py-1 rounded-full text-white">
+                ↻ 重新推演
+              </button>
+            </div>
+          </div>
+
+          <div id="pulse-stage" class="pulse-stage-transition relative z-10 flex-1 p-6 sm:p-7 flex flex-col gap-5 font-mono text-xs sm:text-sm glass-text-guard">
+            <div class="p-4 rounded-xl bg-slate-950/45 border border-white/15">
+              <div class="text-[10px] tracking-[0.2em] text-slate-300 uppercase mb-1.5 flex items-center justify-between">
+                <span>INPUT STREAM // MULTIMODAL CONTEXT</span>
+                <span id="pulse-modality-tag" class="px-2.5 py-0.5 rounded-full bg-neonCyan/20 text-neonCyan font-semibold">DEEP REASONING</span>
+              </div>
+              <div id="pulse-prompt-text" class="text-white leading-relaxed font-sans"></div>
+            </div>
+
+            <div id="pulse-visual-widget" class="h-24 rounded-xl bg-slate-950/55 border border-white/15 overflow-hidden relative flex items-center justify-center">
+              <canvas id="pulse-widget-canvas" class="w-full h-full"></canvas>
+            </div>
+
+            <div class="flex-1 p-4 rounded-xl bg-slate-950/65 border border-white/15 overflow-x-auto">
+              <div class="text-[10px] tracking-[0.2em] uppercase mb-2 font-semibold" style="color: var(--active-accent);">
+                GEMINI NEON STREAMING OUTPUT
+              </div>
+              <pre id="pulse-output-stream" class="whitespace-pre-wrap break-words text-slate-100 leading-relaxed font-mono text-xs sm:text-[13px] m-0"></pre><span class="terminal-caret"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 横向霓虹光束扫屏分割线 03 -->
+    <div class="section-light-sweep"><div class="sweep-beam"></div></div>
+
+    <!-- ==================== 8. 性能基准与架构遥测区 ==================== -->
+    <section id="benchmark-section" class="relative py-24 md:py-32 px-5 sm:px-6 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-14 gap-6 glass-text-guard">
+        <div>
+          <div class="font-mono text-xs tracking-[0.28em] text-neonCyan uppercase mb-3 flex items-center gap-2">
+            <span class="inline-block w-2 h-2 bg-neonCyan rounded-full"></span>
+            <span data-scramble="03 // BENCHMARK & TELEMETRY">03 // BENCHMARK &amp; TELEMETRY</span>
+          </div>
+          <h2 data-scramble="代际跃迁的推理速度与全维能力" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
+            代际跃迁的推理速度与全维能力
+          </h2>
+        </div>
+        <div class="liquid-pill font-mono text-[11px] text-slate-100 px-4 py-2 rounded-full">
+          * 注：以下为产品演示示例指标（Demo Telemetry），支持无缝替换为官方实测数据
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <!-- 左侧：动态充能发光柱状指标对比 -->
+        <div class="liquid-glass liquid-tilt data-interactive-glass lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between">
+          <div class="relative z-10 glass-text-guard">
+            <div class="flex items-center justify-between mb-8">
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">吞吐速率与基准精度遥测</h3>
+                <p class="text-xs text-slate-200/80 mt-1">对比上一代旗舰多模态模型（归一化百分比充能）</p>
+              </div>
+              <span class="liquid-pill font-mono text-xs px-3 py-1 rounded-full text-neonCyan">
+                NEON v2.5 TURBO
+              </span>
+            </div>
+
+            <div class="space-y-7" id="benchmark-bars">
+              <div>
+                <div class="flex justify-between items-baseline mb-2 font-mono text-xs">
+                  <span class="text-white">流式输出吞吐量 (Output Throughput)</span>
+                  <span class="text-neonCyan font-semibold"><span class="bench-num" data-target="485">0</span> tok/s <span class="text-slate-300/75 text-[10px] ml-1">(3.4x Faster)</span></span>
+                </div>
+                <div class="h-3 w-full rounded-full bg-slate-950/55 border border-white/10 p-0.5 overflow-hidden">
+                  <div class="bench-bar-fill h-full w-0 rounded-full bg-gradient-to-r from-neonCyan via-sky-300 to-white shadow-[0_0_16px_#00F0FF]" data-width="94%"></div>
+                </div>
+                <div class="h-1.5 w-[28%] rounded-full bg-white/25 mt-1.5" title="Legacy Model: 142 tok/s"></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline mb-2 font-mono text-xs">
+                  <span class="text-white">高难度数学与形式逻辑推演 (AIME / Reasoning)</span>
+                  <span class="text-purple-200 font-semibold"><span class="bench-num" data-target="94.8" data-decimals="1">0</span>%</span>
+                </div>
+                <div class="h-3 w-full rounded-full bg-slate-950/55 border border-white/10 p-0.5 overflow-hidden">
+                  <div class="bench-bar-fill h-full w-0 rounded-full bg-gradient-to-r from-neonViolet via-purple-400 to-neonCyan shadow-[0_0_16px_#7B2CBF]" data-width="94.8%"></div>
+                </div>
+                <div class="h-1.5 w-[71%] rounded-full bg-white/25 mt-1.5"></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline mb-2 font-mono text-xs">
+                  <span class="text-white">端到端软件工程自主修复 (SWE-Agent Verified)</span>
+                  <span class="text-neonPink font-semibold"><span class="bench-num" data-target="86.4" data-decimals="1">0</span>%</span>
+                </div>
+                <div class="h-3 w-full rounded-full bg-slate-950/55 border border-white/10 p-0.5 overflow-hidden">
+                  <div class="bench-bar-fill h-full w-0 rounded-full bg-gradient-to-r from-neonPink via-fuchsia-400 to-white shadow-[0_0_16px_#FF2A85]" data-width="86.4%"></div>
+                </div>
+                <div class="h-1.5 w-[58%] rounded-full bg-white/25 mt-1.5"></div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline mb-2 font-mono text-xs">
+                  <span class="text-white">2M 超长上下文大海捞针召回率 (Omni-Recall)</span>
+                  <span class="text-neonEmerald font-semibold"><span class="bench-num" data-target="99.7" data-decimals="1">0</span>%</span>
+                </div>
+                <div class="h-3 w-full rounded-full bg-slate-950/55 border border-white/10 p-0.5 overflow-hidden">
+                  <div class="bench-bar-fill h-full w-0 rounded-full bg-gradient-to-r from-neonEmerald via-teal-200 to-neonCyan shadow-[0_0_16px_#00FFA3]" data-width="99.7%"></div>
+                </div>
+                <div class="h-1.5 w-[76%] rounded-full bg-white/25 mt-1.5"></div>
+              </div>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-white/15 flex items-center gap-6 font-mono text-[11px] text-slate-200">
+              <span class="flex items-center gap-2"><i class="w-3 h-1.5 rounded-full bg-neonCyan inline-block"></i> Gemini Neon 2.5</span>
+              <span class="flex items-center gap-2"><i class="w-3 h-1.5 rounded-full bg-white/35 inline-block"></i> 上代旗舰基线</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：六维发光霓虹 SVG 雷达图 -->
+        <div class="liquid-glass liquid-tilt data-interactive-glass lg:col-span-5 p-7 sm:p-9 flex flex-col items-center justify-between">
+          <div class="relative z-10 w-full flex items-center justify-between mb-2 glass-text-guard">
+            <h3 class="font-display text-xl font-bold text-white">六维能力拓扑矩阵</h3>
+            <span class="font-mono text-[11px] text-neonPink font-semibold">RADAR // HEX-6</span>
+          </div>
+
+          <div class="relative z-10 w-full max-w-[330px] aspect-square flex items-center justify-center my-2">
+            <svg id="radar-svg" viewBox="-26 12 352 276" class="w-full h-full">
+              <defs>
+                <linearGradient id="radarNeonFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.44" />
+                  <stop offset="50%" stop-color="#7B2CBF" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#FF2A85" stop-opacity="0.44" />
+                </linearGradient>
+                <filter id="neonGlowFilter" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <g stroke="rgba(255,255,255,0.18)" stroke-width="1" fill="none">
+                <polygon points="150,45 241,97.5 241,202.5 150,255 59,202.5 59,97.5" />
+                <polygon points="150,76 214,113 214,187 150,224 86,187 86,113" />
+                <polygon points="150,108 186,129 186,171 150,192 114,171 114,129" />
+                <line x1="150" y1="150" x2="150" y2="45" />
+                <line x1="150" y1="150" x2="241" y2="97.5" />
+                <line x1="150" y1="150" x2="241" y2="202.5" />
+                <line x1="150" y1="150" x2="150" y2="255" />
+                <line x1="150" y1="150" x2="59" y2="202.5" />
+                <line x1="150" y1="150" x2="59" y2="97.5" />
+              </g>
+
+              <polygon points="150,86 206,118 202,180 150,212 96,181 95,118"
+                       fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3 3" />
+
+              <polygon id="radar-neon-poly"
+                       points="150,150 150,150 150,150 150,150 150,150 150,150"
+                       data-final-points="150,49 237,100 233,198 150,249 65,199 63,100"
+                       fill="url(#radarNeonFill)" stroke="#FFFFFF" stroke-width="2" filter="url(#neonGlowFilter)" />
+
+              <g font-family="JetBrains Mono, Noto Sans SC" font-size="10.5" fill="#FFFFFF" text-anchor="middle">
+                <text x="150" y="30">高密度推理 97</text>
+                <text x="268" y="96">响应极速 99</text>
+                <text x="268" y="214">全模态对齐 95</text>
+                <text x="150" y="276">代码工程 96</text>
+                <text x="32" y="214">工具调用 94</text>
+                <text x="32" y="96">能效比 96</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="relative z-10 w-full text-center font-mono text-[11px] text-slate-200/85 pt-3 border-t border-white/15 glass-text-guard">
+            OPTICAL SPARSE MOE // ACTIVE PARAMS EFFICIENCY +240%
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 横向霓虹光束扫屏分割线 04 -->
+    <div class="section-light-sweep"><div class="sweep-beam"></div></div>
+
+    <!-- ==================== 9. 开发者接入与极速 API 区块 ==================== -->
+    <section id="api-section" class="relative py-24 md:py-32 px-5 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 md:mb-14 glass-text-guard">
+        <div class="font-mono text-xs tracking-[0.28em] text-neonCyan uppercase mb-3 inline-flex items-center gap-2">
+          <span class="inline-block w-2 h-2 bg-neonCyan rounded-full"></span>
+          <span data-scramble="04 // DEVELOPER SDK & ZERO-FRICTION API">04 // DEVELOPER SDK &amp; ZERO-FRICTION API</span>
+        </div>
+        <h2 data-scramble="三行代码 · 接入光速神经内核" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
+          三行代码 · 接入光速神经内核
+        </h2>
+        <p class="text-sm sm:text-base text-slate-200/85">
+          完全兼容主流流式 SDK 规范，原生内置结构化 JSON 约束、多模态流式输入与实时思考预算控制。
+        </p>
+      </div>
+
+      <div class="liquid-glass liquid-tilt data-interactive-glass overflow-hidden">
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 px-5 sm:px-7 py-4 bg-slate-950/45 border-b border-white/15 glass-text-guard">
+          <div class="flex items-center gap-2" role="tablist" aria-label="SDK Language Tabs">
+            <button type="button" data-sdk="python" class="sdk-tab magnetic liquid-pill is-toggled px-4 py-1.5 rounded-full font-mono text-xs font-medium text-white">
+              Python
+            </button>
+            <button type="button" data-sdk="typescript" class="sdk-tab magnetic liquid-pill px-4 py-1.5 rounded-full font-mono text-xs font-medium text-slate-200 hover:text-white">
+              TypeScript
+            </button>
+            <button type="button" data-sdk="curl" class="sdk-tab magnetic liquid-pill px-4 py-1.5 rounded-full font-mono text-xs font-medium text-slate-200 hover:text-white">
+              cURL
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="btn-mock-api" class="magnetic liquid-pill inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-mono text-xs text-neonEmerald">
+              <span>▶ 模拟请求</span>
+            </button>
+            <button type="button" id="btn-copy-code" class="magnetic liquid-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-mono text-xs text-white">
+              <svg class="w-3.5 h-3.5 text-neonCyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-btn-text">复制代码</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative z-10 p-6 sm:p-8 bg-slate-950/65 overflow-x-auto">
+          <pre class="font-mono text-xs sm:text-[13.5px] leading-7 m-0"><code id="sdk-code-block"></code></pre>
+        </div>
+
+        <div id="api-mock-drawer" class="relative z-10 hidden border-t border-white/15 bg-slate-950/80 px-6 sm:px-8 py-4 font-mono text-xs">
+          <div class="flex items-center justify-between text-[11px] text-neonEmerald mb-2">
+            <span>HTTP/2 200 OK // STREAMING SSE CHUNKS</span>
+            <span id="api-mock-latency">TTFT: 11.4ms</span>
+          </div>
+          <pre id="api-mock-output" class="text-slate-100 whitespace-pre-wrap m-0 leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 横向霓虹光束扫屏分割线 05 -->
+    <div class="section-light-sweep"><div class="sweep-beam"></div></div>
+
+    <!-- ==================== 10. 沉浸式底部收尾（Footer CTA + 地平线光弧） ==================== -->
+    <footer id="footer-cta" class="relative pt-28 pb-16 px-5 sm:px-6 overflow-hidden">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[420px]"
+           style="background: radial-gradient(ellipse 78% 58% at 50% 105%, rgba(0,240,255,0.28), rgba(123,44,191,0.22) 45%, transparent 76%);"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto text-center glass-text-guard">
+        <div class="font-mono text-xs tracking-[0.32em] text-neonCyan uppercase mb-5">
+          05 // HORIZON CONVERGENCE
+        </div>
+        <h2 data-scramble="Step Into the Neon Era" class="font-tech text-4xl sm:text-6xl md:text-7xl font-bold neon-prism-title tracking-wide mb-5">
+          Step Into the Neon Era
+        </h2>
+        <p class="text-base sm:text-lg text-slate-100/90 max-w-xl mx-auto mb-10 font-light">
+          立即申请开发者先锋内测或生成专属测试令牌，率先在你的产品中注入毫秒级光学全模态智能。
+        </p>
+
+        <form id="early-access-form" class="max-w-lg mx-auto liquid-glass data-interactive-glass p-2 rounded-2xl sm:rounded-full flex flex-col sm:flex-row gap-2.5">
+          <input
+            type="email"
+            id="early-access-email"
+            required
+            placeholder="输入开发者邮箱，例如 dev@studio.ai"
+            class="relative z-10 flex-1 bg-transparent px-5 py-3 text-sm text-white placeholder-slate-300/70 focus:outline-none font-mono"
+          />
+          <button type="submit" class="relative z-10 magnetic liquid-cta-primary px-7 py-3.5 rounded-xl sm:rounded-full font-semibold text-sm tracking-wider shrink-0">
+            获取 API Key
+          </button>
+        </form>
+
+        <div id="api-key-result" class="hidden max-w-lg mx-auto mt-5 p-4 liquid-glass text-left font-mono text-xs">
+          <div class="relative z-10 flex items-center justify-between text-neonEmerald mb-1.5">
+            <span>✓ PROVISIONAL SANDBOX TOKEN ISSUED</span>
+            <button type="button" id="btn-copy-token" class="underline hover:text-white">复制令牌</button>
+          </div>
+          <div id="generated-token-value" class="relative z-10 text-white break-all bg-slate-950/60 px-3 py-2 rounded-lg border border-white/15"></div>
+        </div>
+
+        <div class="mt-24 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-300/80">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-neonCyan"></span>
+            <span>GEMINI NEON // OPTICAL INTELLIGENCE DIVISION</span>
+          </div>
+          <div class="flex items-center gap-6">
+            <button type="button" id="footer-open-whitepaper" class="hover:text-neonCyan transition-colors">Architecture Spec</button>
+            <a href="#hero-section" data-nav-link class="hover:text-neonCyan transition-colors">Back to Zenith ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ==================== 11. 技术白皮书液态玻璃模态框 (Whitepaper Modal) ==================== -->
+  <div id="whitepaper-modal" class="fixed inset-0 z-[9980] hidden items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-xl">
+    <div class="liquid-glass data-interactive-glass max-w-2xl w-full p-7 sm:p-9 relative">
+      <div class="relative z-10 glass-text-guard">
+        <div class="flex items-center justify-between pb-4 border-b border-white/15">
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.25em] text-neonCyan uppercase">TECHNICAL BRIEF // REV 2.5</span>
+            <h3 class="font-display text-2xl font-bold text-white mt-1">Gemini Neon 光学稀疏神经架构白皮书摘要</h3>
+          </div>
+          <button type="button" id="btn-close-whitepaper" class="magnetic liquid-pill w-9 h-9 rounded-full flex items-center justify-center text-white">
+            ✕
+          </button>
+        </div>
+
+        <div class="py-6 space-y-4 text-sm text-slate-100 leading-relaxed max-h-[62vh] overflow-y-auto pr-2">
+          <div class="p-4 rounded-xl bg-slate-950/45 border border-white/15">
+            <div class="font-mono text-xs text-neonCyan mb-1 font-semibold">01 / Photonic Speculative Routing (光子投机路由)</div>
+            <p class="text-xs sm:text-sm text-slate-200/90">通过超轻量级前瞻草稿头并行预测 8 步未来 Token 分布，主干稀疏专家网络单次前向传播即可完成多步精确验证，将首字响应压缩至 12ms 级。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/45 border border-white/15">
+            <div class="font-mono text-xs text-neonPink mb-1 font-semibold">02 / Unified Omni-Latent Manifold (统一全模态流形)</div>
+            <p class="text-xs sm:text-sm text-slate-200/90">图像块、连续声学频谱帧与代码语法树映射至同一高维正交潜空间，无需外挂视觉编码器桥接即可精准理解空间物理因果与微表情韵律。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-950/45 border border-white/15">
+            <div class="font-mono text-xs text-neonEmerald mb-1 font-semibold">03 / Holographic Ring Attention (2M 全息环形注意力)</div>
+            <p class="text-xs sm:text-sm text-slate-200/90">引入自适应压缩键值记忆槽，支持跨百万级 Token 代码库或两小时高清视频流的亚秒级精确检索，长程推理无精度衰减。</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/15 flex justify-end gap-3">
+          <button type="button" id="btn-whitepaper-try" class="magnetic liquid-cta-primary px-6 py-2.5 rounded-full font-semibold text-xs tracking-wider">
+            前往演示台实测 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 核心外部引擎 CDN（仅引入 Three.js + GSAP，保留原生零延迟滚动） ==================== -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- ==================== GEMINI NEON 零延迟交互与双引擎 PBR 光学主控脚本 ==================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isMobile = window.innerWidth < 768;
+
+      // 缓存视口与最大滚动高度（仅在 resize/load 时更新，严禁在 pointermove/scroll 中同步读取布局）
+      let vpWidth = window.innerWidth;
+      let vpHeight = window.innerHeight;
+      let maxDocScroll = 1;
+
+      function refreshViewportMetrics() {
+        vpWidth = window.innerWidth;
+        vpHeight = window.innerHeight;
+        isMobile = vpWidth < 768;
+        maxDocScroll = Math.max(1, document.documentElement.scrollHeight - vpHeight);
+      }
+      refreshViewportMetrics();
+      window.addEventListener('resize', refreshViewportMetrics, { passive: true });
+      window.addEventListener('load', refreshViewportMetrics, { passive: true });
+
+      // 竖屏手机自适应焦距补偿
+      function getResponsiveBaseCameraZ() {
+        const aspect = vpWidth / Math.max(1, vpHeight);
+        if (aspect < 0.65) return 12.8;
+        if (aspect < 1.0) return 10.8;
+        return 8.8;
+      }
+
+      // 全局共享状态
+      const NeonState = {
+        mouseNDC: { x: 0, y: 0 },
+        targetMouseNDC: { x: 0, y: 0 },
+        scrollProgress: 0,
+        morphState: 0,
+        warpBurst: 0,
+        baseCameraZ: getResponsiveBaseCameraZ(),
+        cameraZ: getResponsiveBaseCameraZ(),
+        accentHex: '#00F0FF',
+        accentRGB: [0, 240, 255],
+        secondaryHex: '#7B2CBF',
+        activePulseMode: 'logic',
+        activeFeatureIdx: 0
+      };
+
+      function hexToRgbArray(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      /* ==========================================================================
+         1. 零延迟输入系统：原生滚动 HUD 合批 + 独立卡片 rAF 折射追踪 + 轻量磁吸
+         ========================================================================== */
+      const hudScrollPct = document.getElementById('hud-scroll-pct');
+      const hudScrollBar = document.getElementById('hud-scroll-bar');
+      const hudMorphState = document.getElementById('hud-morph-state');
+      const hudCoords = document.getElementById('hud-coords');
+      const hudLatency = document.getElementById('hud-latency');
+
+      // A. 原生滚动进度通过 rAF 合批更新 HUD，零强制回流
+      let scrollRafPending = false;
+      window.addEventListener('scroll', () => {
+        if (scrollRafPending) return;
+        scrollRafPending = true;
+        requestAnimationFrame(() => {
+          scrollRafPending = false;
+          const clamped = Math.max(0, Math.min(1, window.scrollY / maxDocScroll));
+          NeonState.scrollProgress = clamped;
+          const pct = Math.round(clamped * 100);
+          if (hudScrollPct) hudScrollPct.textContent = String(pct).padStart(3, '0') + '%';
+          if (hudScrollBar) hudScrollBar.style.width = pct + '%';
+          if (hudMorphState) {
+            if (clamped < 0.22) hudMorphState.textContent = '01 // LIQUID OPTICAL CORE';
+            else if (clamped < 0.56) hudMorphState.textContent = '02 // MULTIDIMENSIONAL MATRIX';
+            else if (clamped < 0.84) hudMorphState.textContent = '03 // PHOTONIC BEAM TUNNEL';
+            else hudMorphState.textContent = '04 // HORIZON LIGHT ARC';
+          }
+        });
+      }, { passive: true });
+
+      // B. 全局指针坐标归一化（仅用缓存视口尺寸，24% 高跟手响应系数）
+      let pointerHudRafPending = false;
+      let latestClientX = vpWidth * 0.5;
+      let latestClientY = vpHeight * 0.5;
+
+      window.addEventListener('pointermove', (e) => {
+        latestClientX = e.clientX;
+        latestClientY = e.clientY;
+        NeonState.targetMouseNDC.x = (latestClientX / vpWidth) * 2 - 1;
+        NeonState.targetMouseNDC.y = -(latestClientY / vpHeight) * 2 + 1;
+
+        if (!pointerHudRafPending && hudCoords) {
+          pointerHudRafPending = true;
+          requestAnimationFrame(() => {
+            pointerHudRafPending = false;
+            const normX = String(Math.round((latestClientX / vpWidth) * 1000)).padStart(4, '0');
+            const normY = String(Math.round((latestClientY / vpHeight) * 1000)).padStart(4, '0');
+            hudCoords.textContent = `SYS.VEC // X:${normX} Y:${normY}`;
+          });
+        }
+      }, { passive: true });
+
+      // C. 独立绑定每张液态玻璃卡片（仅在 pointerenter 缓存一次 rect，pointermove 经由 rAF 合批更新）
+      function bindLiquidGlassCards() {
+        document.querySelectorAll('.data-interactive-glass').forEach((card) => {
+          const hasTilt = card.classList.contains('liquid-tilt');
+          let cachedRect = null;
+          let cardRafId = 0;
+          let relX = 0;
+          let relY = 0;
+
+          card.addEventListener('pointerenter', () => {
+            cachedRect = card.getBoundingClientRect();
+            card.style.setProperty('--glare-opacity', '1');
+          }, { passive: true });
+
+          card.addEventListener('pointermove', (e) => {
+            if (!cachedRect) cachedRect = card.getBoundingClientRect();
+            relX = e.clientX - cachedRect.left;
+            relY = e.clientY - cachedRect.top;
+
+            if (cardRafId) return;
+            cardRafId = requestAnimationFrame(() => {
+              cardRafId = 0;
+              if (!cachedRect) return;
+              const pctX = Math.max(0, Math.min(100, (relX / cachedRect.width) * 100));
+              const pctY = Math.max(0, Math.min(100, (relY / cachedRect.height) * 100));
+              card.style.setProperty('--gx', `${pctX.toFixed(1)}%`);
+              card.style.setProperty('--gy', `${pctY.toFixed(1)}%`);
+
+              if (hasTilt && !prefersReducedMotion && !isMobile) {
+                const normX = (pctX / 100) - 0.5;
+                const normY = (pctY / 100) - 0.5;
+                const rx = (-normY * 8.5).toFixed(2); // 约 ±4.25° 柔和 3D 物理微倾
+                const ry = (normX * 8.5).toFixed(2);
+                card.style.setProperty('--rx', `${rx}deg`);
+                card.style.setProperty('--ry', `${ry}deg`);
+              }
+            });
+          }, { passive: true });
+
+          card.addEventListener('pointerleave', () => {
+            if (cardRafId) {
+              cancelAnimationFrame(cardRafId);
+              cardRafId = 0;
+            }
+            cachedRect = null;
+            card.style.setProperty('--glare-opacity', '0');
+            if (hasTilt) {
+              card.style.setProperty('--rx', '0deg');
+              card.style.setProperty('--ry', '0deg');
+            }
+          }, { passive: true });
+        });
+      }
+      bindLiquidGlassCards();
+
+      // D. 轻量零延迟按钮微弹性交互（pointerenter 缓存 rect，0.14s 紧致响应）
+      document.querySelectorAll('.magnetic').forEach((el) => {
+        let btnRect = null;
+        el.addEventListener('pointerenter', () => {
+          if (prefersReducedMotion || isMobile) return;
+          btnRect = el.getBoundingClientRect();
+        }, { passive: true });
+
+        el.addEventListener('pointermove', (e) => {
+          if (prefersReducedMotion || isMobile || !btnRect || typeof gsap === 'undefined') return;
+          const dx = e.clientX - (btnRect.left + btnRect.width * 0.5);
+          const dy = e.clientY - (btnRect.top + btnRect.height * 0.5);
+          gsap.to(el, {
+            x: dx * 0.16,
+            y: dy * 0.16,
+            duration: 0.14,
+            overwrite: 'auto',
+            ease: 'power2.out'
+          });
+        }, { passive: true });
+
+        el.addEventListener('pointerleave', () => {
+          btnRect = null;
+          if (prefersReducedMotion || isMobile || typeof gsap === 'undefined') return;
+          gsap.to(el, {
+            x: 0,
+            y: 0,
+            duration: 0.22,
+            overwrite: 'auto',
+            ease: 'back.out(2)'
+          });
+        }, { passive: true });
+      });
+
+      // 移动端导航折叠菜单与原生平滑锚点跳转
+      const mobileNavBtn = document.getElementById('btn-mobile-nav');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileNavBtn && mobileNavDrawer) {
+        mobileNavBtn.addEventListener('click', () => {
+          const hidden = mobileNavDrawer.classList.contains('hidden');
+          mobileNavDrawer.classList.toggle('hidden', !hidden);
+          mobileNavDrawer.classList.toggle('flex', hidden);
+        });
+      }
+
+      document.querySelectorAll('[data-nav-link], #btn-launch-pulse').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          if (mobileNavDrawer) {
+            mobileNavDrawer.classList.add('hidden');
+            mobileNavDrawer.classList.remove('flex');
+          }
+          const href = anchor.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+
+      // 模拟 HUD 延迟心跳微波动
+      setInterval(() => {
+        if (hudLatency) hudLatency.textContent = `${11 + Math.floor(Math.random() * 3)}ms`;
+      }, 1800);
+
+      /* ==========================================================================
+         2. 赛博解码动态文字 (Kinetic Scramble Text)
+         ========================================================================== */
+      const SCRAMBLE_GLYPHS = '01ΔΣΩΞΨ#/_<>[]NEON*+=';
+
+      function scrambleTextElement(el, duration = 560) {
+        if (!el || el.dataset.scrambling === '1') return;
+        const finalStr = el.getAttribute('data-scramble') || el.textContent.trim();
+        if (prefersReducedMotion) {
+          el.textContent = finalStr;
+          return;
+        }
+        el.dataset.scrambling = '1';
+        el.classList.add('chromatic-flash');
+        const chars = Array.from(finalStr);
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const revealCount = Math.floor(progress * chars.length);
+          let out = '';
+          for (let i = 0; i < chars.length; i++) {
+            const ch = chars[i];
+            if (ch === ' ') out += ' ';
+            else if (i < revealCount) out += ch;
+            else out += SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)];
+          }
+          el.textContent = out;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = finalStr;
+            el.classList.remove('chromatic-flash');
+            el.dataset.scrambling = '0';
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      const scrambleObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !entry.target.dataset.hasDecoded) {
+            entry.target.dataset.hasDecoded = '1';
+            scrambleTextElement(entry.target, 560);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      document.querySelectorAll('[data-scramble]').forEach((el) => {
+        if (!el.closest('#hero-section')) scrambleObserver.observe(el);
+      });
+
+      /* ==========================================================================
+         3. 本地程序化工作室柔光箱环境烘焙器 (PMREMGenerator — 零外部 HDR 依赖)
+         ========================================================================== */
+      function bakeProceduralStudioEnvMap(renderer) {
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        pmremGenerator.compileEquirectangularShader();
+
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x040712);
+
+        const tempGeos = [];
+        const tempMats = [];
+
+        function addLightPanel(w, h, colorRGB, pos, lookAtOrigin = true) {
+          const geo = new THREE.PlaneGeometry(w, h);
+          const mat = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(colorRGB[0], colorRGB[1], colorRGB[2]),
+            side: THREE.DoubleSide
+          });
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(pos[0], pos[1], pos[2]);
+          if (lookAtOrigin) mesh.lookAt(0, 0, 0);
+          envScene.add(mesh);
+          tempGeos.push(geo);
+          tempMats.push(mat);
+        }
+
+        // 高动态范围（HDR > 1.0）虚拟柔光灯板：纯白顶光、电光青侧翼、棱镜粉辅光、皇家紫背光与极光蓝底反射
+        addLightPanel(14, 8, [3.8, 3.9, 4.2], [0, 10, 3]);
+        addLightPanel(10, 12, [0.0, 3.5, 4.0], [-11, 2, 4]);
+        addLightPanel(10, 12, [3.6, 0.35, 1.75], [11, 1, 3]);
+        addLightPanel(14, 8, [1.65, 0.55, 3.5], [0, -3, -11]);
+        addLightPanel(12, 8, [0.35, 1.35, 3.4], [0, -10, 3]);
+        addLightPanel(6, 2.2, [3.2, 3.4, 3.6], [2.5, 4.5, 10]);
+
+        const envRT = pmremGenerator.fromScene(envScene, 0.035);
+
+        // 立即释放临时烘焙几何体与材质，零内存残留
+        tempGeos.forEach((g) => g.dispose());
+        tempMats.forEach((m) => m.dispose());
+        pmremGenerator.dispose();
+
+        return envRT.texture;
+      }
+
+      /* ==========================================================================
+         4. 首屏 HERO THREE.JS 场景：液态玻璃光学核心 + 三层高冲击粒子场 + 点击球面冲击波
+         ========================================================================== */
+      let heroThreeAPI = null;
+
+      function initHeroOpticalScene() {
+        const canvas = document.getElementById('neon-webgl-canvas');
+        if (!canvas || typeof THREE === 'undefined') return null;
+
+        const maxDpr = isMobile ? 1.5 : 2.0;
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: !isMobile,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+        renderer.setSize(vpWidth, vpHeight);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+
+        const scene = new THREE.Scene();
+        scene.environment = bakeProceduralStudioEnvMap(renderer);
+
+        const camera = new THREE.PerspectiveCamera(52, vpWidth / Math.max(1, vpHeight), 0.1, 130);
+        camera.position.set(0, 0, NeonState.cameraZ);
+
+        const rootGroup = new THREE.Group();
+        scene.add(rootGroup);
+
+        // 局部点光源增强中心液态玻璃核心内部等离子发光质感
+        const corePointLight = new THREE.PointLight(0x00f0ff, 3.2, 14);
+        scene.add(corePointLight);
+
+        /* --- A. 中心实体折射 “Liquid Glass Optical Core” + 拉丝钛与玻璃混合轨道环 --- */
+        const opticalCoreGroup = new THREE.Group();
+        rootGroup.add(opticalCoreGroup);
+
+        // 高细分有机微扭曲水晶几何体
+        const crystalDetail = isMobile ? 3 : 5;
+        const crystalGeo = new THREE.IcosahedronGeometry(1.36, crystalDetail);
+        const posAttr = crystalGeo.attributes.position;
+        const tempV = new THREE.Vector3();
+        for (let i = 0; i < posAttr.count; i++) {
+          tempV.fromBufferAttribute(posAttr, i);
+          const n = tempV.clone().normalize();
+          const wave = 1.0 + 0.075 * Math.sin(n.x * 4.0) * Math.cos(n.y * 4.0) + 0.04 * Math.cos(n.z * 5.0);
+          tempV.multiplyScalar(wave);
+          posAttr.setXYZ(i, tempV.x, tempV.y, tempV.z);
+        }
+        crystalGeo.computeVertexNormals();
+
+        const liquidCoreMaterial = new THREE.MeshPhysicalMaterial({
+          color: 0xf0faff,
+          transmission: 0.94,
+          opacity: 1.0,
+          transparent: true,
+          ior: 1.52,
+          thickness: 2.2,
+          roughness: 0.06,
+          metalness: 0.0,
+          iridescence: 1.0,
+          iridescenceIOR: 1.36,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04,
+          attenuationColor: new THREE.Color('#00F0FF'),
+          attenuationDistance: 2.5,
+          envMapIntensity: 2.35
+        });
+        const liquidCrystalMesh = new THREE.Mesh(crystalGeo, liquidCoreMaterial);
+        opticalCoreGroup.add(liquidCrystalMesh);
+
+        // 内部嵌套高亮度等离子发光核
+        const plasmaGeo = new THREE.OctahedronGeometry(0.56, 2);
+        const plasmaMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: new THREE.Color('#00F0FF'),
+          emissiveIntensity: 2.8,
+          roughness: 0.15,
+          metalness: 0.1
+        });
+        const plasmaMesh = new THREE.Mesh(plasmaGeo, plasmaMat);
+        opticalCoreGroup.add(plasmaMesh);
+
+        // 轨道环 1：精密拉丝暗黑钛金属环
+        const tiRingMat = new THREE.MeshStandardMaterial({
+          color: 0x1e293b,
+          metalness: 0.94,
+          roughness: 0.2,
+          envMapIntensity: 2.5
+        });
+        const tiRing = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.028, 16, isMobile ? 72 : 128), tiRingMat);
+        tiRing.rotation.set(1.05, 0.28, 0);
+        opticalCoreGroup.add(tiRing);
+
+        // 轨道环 2：液态玻璃高折射环
+        const glassRingMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          transmission: 0.92,
+          transparent: true,
+          ior: 1.5,
+          thickness: 0.6,
+          roughness: 0.05,
+          iridescence: 1.0,
+          clearcoat: 1.0,
+          envMapIntensity: 2.2
+        });
+        const glassRing = new THREE.Mesh(new THREE.TorusGeometry(2.92, 0.036, 16, isMobile ? 72 : 128), glassRingMat);
+        glassRing.rotation.set(-0.92, -0.38, 0);
+        opticalCoreGroup.add(glassRing);
+
+        // 轨道环 3：自发光能量细丝外环
+        const accentRingMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: new THREE.Color('#FF2A85'),
+          emissiveIntensity: 2.2,
+          roughness: 0.2
+        });
+        const accentRing = new THREE.Mesh(new THREE.TorusGeometry(3.42, 0.013, 12, isMobile ? 64 : 120), accentRingMat);
+        accentRing.rotation.set(0.42, -0.85, 0.2);
+        opticalCoreGroup.add(accentRing);
+
+        /* --- B. 三层立体景深高冲击粒子系统 --- */
+        const sharedUniforms = {
+          uTime: { value: 0 },
+          uMorph: { value: 0 },
+          uWarpBurst: { value: 0 },
+          uMouse3D: { value: new THREE.Vector3(0, 0, 0) },
+          uShockOrigin: { value: new THREE.Vector3(0, 0, 0) },
+          uShockTime: { value: -10.0 },
+          uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, maxDpr) },
+          uColorPrimary: { value: new THREE.Color('#00F0FF') },
+          uColorSecondary: { value: new THREE.Color('#7B2CBF') },
+          uColorTertiary: { value: new THREE.Color('#FF2A85') }
+        };
+
+        // 第 1 层：内层高密度神经能量核 (~4500 桌面 / ~1750 移动) —— 支持四态 Morphing + 涡旋排斥提亮 + 球面冲击波
+        const CORE_COUNT = prefersReducedMotion ? 1000 : (isMobile ? 1750 : 4500);
+        const corePartGeo = new THREE.BufferGeometry();
+        const pSphere = new Float32Array(CORE_COUNT * 3);
+        const pMatrix = new Float32Array(CORE_COUNT * 3);
+        const pTunnel = new Float32Array(CORE_COUNT * 3);
+        const pHorizon = new Float32Array(CORE_COUNT * 3);
+        const pScale = new Float32Array(CORE_COUNT);
+        const pSeed = new Float32Array(CORE_COUNT);
+
+        const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+        for (let i = 0; i < CORE_COUNT; i++) {
+          const i3 = i * 3;
+          const ratio = i / CORE_COUNT;
+          pSeed[i] = Math.random();
+          pScale[i] = 0.65 + Math.random() * 1.55;
+
+          // 球体核
+          const y = 1 - ratio * 2;
+          const radY = Math.sqrt(Math.max(0, 1 - y * y));
+          const theta = goldenAngle * i;
+          const shell = 2.05 + 0.42 * Math.sin(theta * 5.0 + y * 6.0) + (i % 4) * 0.18;
+          pSphere[i3] = Math.cos(theta) * radY * shell;
+          pSphere[i3 + 1] = y * shell;
+          pSphere[i3 + 2] = Math.sin(theta) * radY * shell;
+
+          // 多维矩阵张量
+          const cols = 20;
+          const rows = 13;
+          const gx = (i % cols) - (cols - 1) * 0.5;
+          const gy = (Math.floor(i / cols) % rows) - (rows - 1) * 0.5;
+          const gz = (Math.floor(i / (cols * rows)) % 18) - 8.5;
+          pMatrix[i3] = gx * 0.72;
+          pMatrix[i3 + 1] = gy * 0.58 + Math.sin(gx * 0.5) * 0.24;
+          pMatrix[i3 + 2] = gz * 0.75;
+
+          // 光束穿梭隧道
+          const tDepth = ratio * 34.0 - 22.0;
+          const spiral = ((i % 12) / 12) * Math.PI * 2 + tDepth * 0.28 + (Math.random() - 0.5) * 0.2;
+          const tRad = 2.5 + Math.random() * 1.5;
+          pTunnel[i3] = Math.cos(spiral) * tRad;
+          pTunnel[i3 + 1] = Math.sin(spiral) * tRad;
+          pTunnel[i3 + 2] = tDepth;
+
+          // 地平线汇聚光弧
+          const span = (Math.random() - 0.5) * 18.0;
+          const depth = (Math.random() - 0.5) * 8.0 - 1.0;
+          pHorizon[i3] = span;
+          pHorizon[i3 + 1] = Math.cos(span * 0.21) * 2.4 - 3.5 + (Math.random() - 0.5) * 0.25;
+          pHorizon[i3 + 2] = depth;
+        }
+
+        corePartGeo.setAttribute('position', new THREE.BufferAttribute(pSphere, 3));
+        corePartGeo.setAttribute('aPosMatrix', new THREE.BufferAttribute(pMatrix, 3));
+        corePartGeo.setAttribute('aPosTunnel', new THREE.BufferAttribute(pTunnel, 3));
+        corePartGeo.setAttribute('aPosHorizon', new THREE.BufferAttribute(pHorizon, 3));
+        corePartGeo.setAttribute('aScale', new THREE.BufferAttribute(pScale, 1));
+        corePartGeo.setAttribute('aSeed', new THREE.BufferAttribute(pSeed, 1));
+
+        const corePartMat = new THREE.ShaderMaterial({
+          uniforms: sharedUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: `
+            attribute vec3 aPosMatrix;
+            attribute vec3 aPosTunnel;
+            attribute vec3 aPosHorizon;
+            attribute float aScale;
+            attribute float aSeed;
+
+            uniform float uTime;
+            uniform float uMorph;
+            uniform float uWarpBurst;
+            uniform vec3 uMouse3D;
+            uniform vec3 uShockOrigin;
+            uniform float uShockTime;
+            uniform float uPixelRatio;
+
+            varying float vAlpha;
+            varying float vColorMix;
+            varying float vBoost;
+            varying float vChromatic;
+
+            void main() {
+              vec3 pSphere = position * (1.0 + sin(uTime * 1.8 + aSeed * 6.283) * 0.045);
+
+              vec3 pMatrix = aPosMatrix;
+              pMatrix.y += sin(uTime * 1.9 + pMatrix.x * 0.55 + pMatrix.z * 0.4) * 0.26;
+
+              vec3 pTunnel = aPosTunnel;
+              pTunnel.z = mod(pTunnel.z + uTime * 8.2 + 22.0, 34.0) - 22.0;
+
+              vec3 pHorizon = aPosHorizon;
+              pHorizon.y += sin(uTime * 1.4 + pHorizon.x * 0.5 + aSeed * 3.0) * 0.18;
+
+              vec3 pos;
+              if (uMorph <= 1.0) {
+                pos = mix(pSphere, pMatrix, smoothstep(0.0, 1.0, uMorph));
+              } else if (uMorph <= 2.0) {
+                pos = mix(pMatrix, pTunnel, smoothstep(0.0, 1.0, uMorph - 1.0));
+              } else {
+                pos = mix(pTunnel, pHorizon, smoothstep(0.0, 1.0, clamp(uMorph - 2.0, 0.0, 1.0)));
+              }
+
+              // 穿越核心转场：沿 Z 轴高速跃迁拉长光束感
+              if (uWarpBurst > 0.001) {
+                pos.xy *= (1.0 + uWarpBurst * 1.45);
+                pos.z += (aSeed - 0.5) * uWarpBurst * 11.0;
+              }
+
+              // 鼠标即时磁场涡旋排斥 + 1.8x 局部提亮
+              vec2 toParticle = pos.xy - uMouse3D.xy;
+              float distM = length(toParticle);
+              float mag = smoothstep(2.9, 0.0, distM);
+              vec2 radialDir = normalize(toParticle + vec2(0.0001));
+              vec2 vortexTangent = vec2(-radialDir.y, radialDir.x);
+              pos.xy += (radialDir * 0.42 + vortexTangent * 0.34) * mag;
+              pos.z += mag * 0.65;
+
+              // 点击 3D 球面扩散能量冲击波
+              float shockBoost = 0.0;
+              if (uShockTime >= 0.0 && uShockTime < 2.2) {
+                float waveRadius = uShockTime * 7.8;
+                float distS = distance(pos, uShockOrigin);
+                float ringBand = exp(-pow((distS - waveRadius) * 1.55, 2.0));
+                float fade = 1.0 - smoothstep(0.4, 2.2, uShockTime);
+                vec3 shockDir = normalize(pos - uShockOrigin + vec3(0.0001));
+                pos += shockDir * ringBand * fade * 1.35;
+                shockBoost = ringBand * fade;
+              }
+
+              vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+              gl_Position = projectionMatrix * mvPos;
+
+              float ptSize = aScale * (34.0 + mag * 18.0 + shockBoost * 24.0) * uPixelRatio;
+              gl_PointSize = clamp(ptSize / max(0.85, -mvPos.z), 1.6, 28.0);
+
+              float depthFade = smoothstep(30.0, 2.2, -mvPos.z);
+              vBoost = 1.0 + mag * 0.85 + shockBoost * 1.4;
+              vChromatic = shockBoost;
+              vAlpha = (0.58 + 0.42 * sin(uTime * 2.4 + aSeed * 12.0)) * depthFade;
+              vColorMix = clamp(aSeed * 0.72 + mag * 0.38, 0.0, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColorPrimary;
+            uniform vec3 uColorSecondary;
+            uniform vec3 uColorTertiary;
+
+            varying float vAlpha;
+            varying float vColorMix;
+            varying float vBoost;
+            varying float vChromatic;
+
+            void main() {
+              vec2 uv = gl_PointCoord - vec2(0.5);
+              float d = length(uv);
+              if (d > 0.5) discard;
+
+              float halo = pow(smoothstep(0.5, 0.0, d), 1.45);
+              float core = smoothstep(0.22, 0.0, d);
+
+              vec3 col = mix(uColorPrimary, uColorSecondary, vColorMix);
+              col = mix(col, uColorTertiary, smoothstep(0.6, 1.0, vColorMix));
+              // 冲击波经过时注入高能色散白闪
+              col = mix(col, vec3(1.0, 0.45, 0.85), vChromatic * 0.55);
+              vec3 finalCol = mix(col * vBoost, vec3(1.0), core * 0.82);
+
+              gl_FragColor = vec4(finalCol, clamp(halo * vAlpha * vBoost, 0.0, 1.0));
+            }
+          `
+        });
+        rootGroup.add(new THREE.Points(corePartGeo, corePartMat));
+
+        // 第 2 层：中层高亮轨道彗星丝带粒子 (~800 桌面 / ~320 移动)
+        const COMET_COUNT = prefersReducedMotion ? 220 : (isMobile ? 320 : 800);
+        const cometGeo = new THREE.BufferGeometry();
+        const cometParams = new Float32Array(COMET_COUNT * 3); // angleOffset, radius, orbitIndex
+        const cometDummyPos = new Float32Array(COMET_COUNT * 3);
+        for (let i = 0; i < COMET_COUNT; i++) {
+          const i3 = i * 3;
+          cometParams[i3] = Math.random() * Math.PI * 2;
+          cometParams[i3 + 1] = 3.15 + (i % 2) * 0.68 + (Math.random() - 0.5) * 0.24;
+          cometParams[i3 + 2] = (i % 2 === 0 ? 1.0 : -1.0) * (0.65 + Math.random() * 0.55);
+        }
+        cometGeo.setAttribute('position', new THREE.BufferAttribute(cometDummyPos, 3));
+        cometGeo.setAttribute('aComet', new THREE.BufferAttribute(cometParams, 3));
+
+        const cometMat = new THREE.ShaderMaterial({
+          uniforms: sharedUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: `
+            attribute vec3 aComet;
+            uniform float uTime;
+            uniform float uMorph;
+            uniform float uWarpBurst;
+            uniform vec3 uMouse3D;
+            uniform float uPixelRatio;
+            varying float vAlpha;
+            varying float vTint;
+
+            void main() {
+              float angle = aComet.x + uTime * aComet.z * 0.85;
+              float r = aComet.y * (1.0 + uWarpBurst * 1.6);
+              vec3 p = vec3(cos(angle) * r, sin(angle * 2.0) * 0.16, sin(angle) * r);
+
+              // 双倾角轨道面旋转
+              float tilt = aComet.z > 0.0 ? 0.56 : -0.62;
+              float ct = cos(tilt);
+              float st = sin(tilt);
+              float ny = p.y * ct - p.z * st;
+              float nz = p.y * st + p.z * ct;
+              p.y = ny;
+              p.z = nz;
+
+              float mag = smoothstep(2.6, 0.0, distance(p.xy, uMouse3D.xy));
+              p.xy += normalize(p.xy - uMouse3D.xy + vec2(0.001)) * mag * 0.35;
+
+              vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+              gl_Position = projectionMatrix * mvPos;
+              gl_PointSize = clamp((42.0 + mag * 18.0) * uPixelRatio / max(1.0, -mvPos.z), 2.0, 26.0);
+
+              float sphereFade = 1.0 - smoothstep(0.35, 1.35, uMorph);
+              vAlpha = (0.65 + 0.35 * sin(angle * 3.0)) * sphereFade;
+              vTint = aComet.z > 0.0 ? 0.15 : 0.85;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColorPrimary;
+            uniform vec3 uColorTertiary;
+            varying float vAlpha;
+            varying float vTint;
+
+            void main() {
+              if (vAlpha <= 0.01) discard;
+              float d = length(gl_PointCoord - vec2(0.5));
+              if (d > 0.5) discard;
+              float glow = pow(smoothstep(0.5, 0.0, d), 1.8);
+              vec3 c = mix(uColorPrimary, uColorTertiary, vTint);
+              c = mix(c, vec3(1.0), smoothstep(0.18, 0.0, d) * 0.9);
+              gl_FragColor = vec4(c, glow * vAlpha);
+            }
+          `
+        });
+        rootGroup.add(new THREE.Points(cometGeo, cometMat));
+
+        // 第 3 层：前景大光斑景深火花 Bokeh (~180 桌面 / ~75 移动) —— 强视差营造强烈空间纵深感
+        const BOKEH_COUNT = prefersReducedMotion ? 50 : (isMobile ? 75 : 180);
+        const bokehGeo = new THREE.BufferGeometry();
+        const bokehPos = new Float32Array(BOKEH_COUNT * 3);
+        const bokehSize = new Float32Array(BOKEH_COUNT);
+        for (let i = 0; i < BOKEH_COUNT; i++) {
+          const i3 = i * 3;
+          bokehPos[i3] = (Math.random() - 0.5) * 16.0;
+          bokehPos[i3 + 1] = (Math.random() - 0.5) * 11.0;
+          bokehPos[i3 + 2] = 2.2 + Math.random() * 4.8; // 位于前景靠近摄像机区域
+          bokehSize[i] = 0.7 + Math.random() * 1.5;
+        }
+        bokehGeo.setAttribute('position', new THREE.BufferAttribute(bokehPos, 3));
+        bokehGeo.setAttribute('aSize', new THREE.BufferAttribute(bokehSize, 1));
+
+        const bokehMat = new THREE.ShaderMaterial({
+          uniforms: sharedUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: `
+            attribute float aSize;
+            uniform float uTime;
+            uniform vec3 uMouse3D;
+            uniform float uPixelRatio;
+            varying float vBokehSeed;
+
+            void main() {
+              vec3 p = position;
+              p.y += sin(uTime * 0.55 + p.x * 0.8) * 0.35;
+              p.x += cos(uTime * 0.45 + p.y * 0.7) * 0.25;
+              // 前景 2.2x 强视差位移
+              p.xy -= uMouse3D.xy * 0.48;
+
+              vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+              gl_Position = projectionMatrix * mvPos;
+              gl_PointSize = clamp(aSize * 88.0 * uPixelRatio / max(0.9, -mvPos.z), 6.0, 52.0);
+              vBokehSeed = fract(abs(position.x * 3.17 + position.y * 7.13));
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColorPrimary;
+            uniform vec3 uColorTertiary;
+            varying float vBokehSeed;
+
+            void main() {
+              float d = length(gl_PointCoord - vec2(0.5));
+              if (d > 0.5) discard;
+              // 柔和虚化光斑 + 轻微光学光圈边缘感
+              float softDisc = smoothstep(0.5, 0.12, d);
+              float rim = smoothstep(0.32, 0.44, d) * smoothstep(0.5, 0.43, d) * 0.55;
+              vec3 col = mix(uColorPrimary, uColorTertiary, vBokehSeed);
+              gl_FragColor = vec4(col, (softDisc * 0.18 + rim * 0.22));
+            }
+          `
+        });
+        scene.add(new THREE.Points(bokehGeo, bokehMat));
+
+        // 首屏点击任意空白/背景位置释放 3D 球面能量冲击波
+        const heroSec = document.getElementById('hero-section');
+        let shockStartClock = -10;
+        const raycaster = new THREE.Raycaster();
+        const zeroPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+        const hitVec = new THREE.Vector3();
+
+        if (heroSec) {
+          heroSec.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('a, button, input')) return;
+            const ndcX = (e.clientX / vpWidth) * 2 - 1;
+            const ndcY = -(e.clientY / vpHeight) * 2 + 1;
+            raycaster.setFromCamera({ x: ndcX, y: ndcY }, camera);
+            raycaster.ray.intersectPlane(zeroPlane, hitVec);
+            sharedUniforms.uShockOrigin.value.copy(hitVec);
+            shockStartClock = clock.getElapsedTime();
+            sharedUniforms.uShockTime.value = 0.0;
+
+            // 同步激发中心液态水晶核短促闪光与弹性微震
+            if (!prefersReducedMotion && typeof gsap !== 'undefined') {
+              gsap.fromTo(opticalCoreGroup.scale,
+                { x: 1.16, y: 1.16, z: 1.16 },
+                { x: 1.0, y: 1.0, z: 1.0, duration: 0.65, ease: 'elastic.out(1, 0.45)' }
+              );
+              gsap.fromTo(plasmaMat,
+                { emissiveIntensity: 6.0 },
+                { emissiveIntensity: 2.8, duration: 0.7, ease: 'power2.out' }
+              );
+            }
+          });
+        }
+
+        // Resize 自适应
+        window.addEventListener('resize', () => {
+          NeonState.baseCameraZ = getResponsiveBaseCameraZ();
+          if (NeonState.morphState < 0.04) NeonState.cameraZ = NeonState.baseCameraZ;
+          const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2.0);
+          renderer.setPixelRatio(dpr);
+          renderer.setSize(vpWidth, vpHeight);
+          camera.aspect = vpWidth / Math.max(1, vpHeight);
+          camera.updateProjectionMatrix();
+          sharedUniforms.uPixelRatio.value = dpr;
+        }, { passive: true });
+
+        // IntersectionObserver + visibilitychange 离屏/切后台自动暂停渲染
+        let isHeroCanvasActive = true;
+        let heroRafId = 0;
+        const clock = new THREE.Clock();
+
+        function renderHeroLoop() {
+          if (!isHeroCanvasActive || document.hidden) {
+            heroRafId = 0;
+            return;
+          }
+          heroRafId = requestAnimationFrame(renderHeroLoop);
+
+          const elapsed = clock.getElapsedTime();
+
+          // 0.24 高响应鼠标阻尼插值（即时跟手且无抖动）
+          NeonState.mouseNDC.x += (NeonState.targetMouseNDC.x - NeonState.mouseNDC.x) * 0.24;
+          NeonState.mouseNDC.y += (NeonState.targetMouseNDC.y - NeonState.mouseNDC.y) * 0.24;
+
+          sharedUniforms.uTime.value = prefersReducedMotion ? elapsed * 0.15 : elapsed;
+          sharedUniforms.uMorph.value += (NeonState.morphState - sharedUniforms.uMorph.value) * 0.14;
+          sharedUniforms.uWarpBurst.value += (NeonState.warpBurst - sharedUniforms.uWarpBurst.value) * 0.16;
+          sharedUniforms.uMouse3D.value.set(NeonState.mouseNDC.x * 4.8, NeonState.mouseNDC.y * 3.4, 0);
+
+          if (shockStartClock >= 0) {
+            const dt = elapsed - shockStartClock;
+            sharedUniforms.uShockTime.value = dt;
+            if (dt > 2.4) shockStartClock = -10;
+          }
+
+          camera.position.z += (NeonState.cameraZ - camera.position.z) * 0.14;
+
+          // 液态玻璃折射核心与精密轨道环动态流转
+          const spherePresence = Math.max(0, 1 - sharedUniforms.uMorph.value * 1.18);
+          opticalCoreGroup.visible = spherePresence > 0.02;
+          if (opticalCoreGroup.visible) {
+            liquidCrystalMesh.rotation.y = elapsed * 0.24 + NeonState.mouseNDC.x * 0.42;
+            liquidCrystalMesh.rotation.x = elapsed * 0.15 - NeonState.mouseNDC.y * 0.35;
+            plasmaMesh.rotation.y = -elapsed * 0.5;
+            tiRing.rotation.z = elapsed * 0.28 + NeonState.mouseNDC.x * 0.25;
+            glassRing.rotation.z = -elapsed * 0.22 - NeonState.mouseNDC.y * 0.25;
+            accentRing.rotation.y = elapsed * 0.32;
+
+            const warpExpand = 1.0 + sharedUniforms.uWarpBurst.value * 2.3;
+            opticalCoreGroup.scale.setScalar(spherePresence * warpExpand);
+          }
+
+          rootGroup.rotation.y = NeonState.mouseNDC.x * 0.18;
+          rootGroup.rotation.x = -NeonState.mouseNDC.y * 0.14;
+
+          renderer.render(scene, camera);
+        }
+
+        function ensureHeroRunning() {
+          if (isHeroCanvasActive && !document.hidden && !heroRafId) {
+            clock.getDelta();
+            heroRafId = requestAnimationFrame(renderHeroLoop);
+          }
+        }
+
+        const heroCanvasIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            isHeroCanvasActive = entry.isIntersecting;
+            if (isHeroCanvasActive) ensureHeroRunning();
+          });
+        }, { threshold: 0.01 });
+        heroCanvasIO.observe(canvas);
+
+        document.addEventListener('visibilitychange', ensureHeroRunning);
+        ensureHeroRunning();
+
+        return {
+          uniforms: sharedUniforms,
+          liquidCoreMaterial,
+          plasmaMat,
+          accentRingMat,
+          corePointLight
+        };
+      }
+
+      heroThreeAPI = initHeroOpticalScene();
+
+      /* ==========================================================================
+         5. 全局极光焦散与双 3D 场景光谱同步器
+         ========================================================================== */
+      function syncGlobalSpectrum(accentHex, secondaryHex) {
+        const rgb = hexToRgbArray(accentHex);
+        const secRgb = hexToRgbArray(secondaryHex);
+        NeonState.accentHex = accentHex;
+        NeonState.accentRGB = rgb;
+        NeonState.secondaryHex = secondaryHex;
+
+        const root = document.documentElement;
+        root.style.setProperty('--active-accent', accentHex);
+        root.style.setProperty('--active-accent-rgb', `${rgb[0]}, ${rgb[1]}, ${rgb[2]}`);
+        root.style.setProperty('--active-secondary', secondaryHex);
+        root.style.setProperty('--aurora-dynamic-1', `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.40)`);
+        root.style.setProperty('--aurora-dynamic-2', `rgba(${secRgb[0]}, ${secRgb[1]}, ${secRgb[2]}, 0.34)`);
+
+        const pulseThemeReadout = document.getElementById('pulse-theme-readout');
+        if (pulseThemeReadout) {
+          pulseThemeReadout.textContent = `${accentHex} // SYNCED`;
+          pulseThemeReadout.style.color = accentHex;
+        }
+
+        if (heroThreeAPI && typeof THREE !== 'undefined' && typeof gsap !== 'undefined') {
+          const c1 = new THREE.Color(accentHex);
+          const c2 = new THREE.Color(secondaryHex);
+          gsap.to(heroThreeAPI.uniforms.uColorPrimary.value, { r: c1.r, g: c1.g, b: c1.b, duration: 0.65 });
+          gsap.to(heroThreeAPI.uniforms.uColorSecondary.value, { r: c2.r, g: c2.g, b: c2.b, duration: 0.65 });
+          heroThreeAPI.liquidCoreMaterial.attenuationColor.set(accentHex);
+          heroThreeAPI.plasmaMat.emissive.set(accentHex);
+          heroThreeAPI.corePointLight.color.set(accentHex);
+        }
+      }
+
+      /* ==========================================================================
+         6. #FEATURES-SECTION 独立实时 3D 实物物理反馈舞台（四大精密模型 + 拖拽 + 爆炸拆解 + 脉冲）
+         ========================================================================== */
+      function initFeatures3DShowcase() {
+        const canvas = document.getElementById('features-3d-canvas');
+        const stagePod = document.getElementById('features-stage-pod');
+        if (!canvas || !stagePod || typeof THREE === 'undefined') return;
+
+        const maxDpr = isMobile ? 1.5 : 2.0;
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+        renderer.setSize(canvas.clientWidth || 600, canvas.clientHeight || 360, false);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+
+        const scene = new THREE.Scene();
+        scene.environment = bakeProceduralStudioEnvMap(renderer);
+
+        const camera = new THREE.PerspectiveCamera(42, (canvas.clientWidth || 600) / Math.max(1, canvas.clientHeight || 360), 0.1, 60);
+        camera.position.set(0, 0.35, 6.2);
+        camera.lookAt(0, 0, 0);
+
+        const stageRoot = new THREE.Group();
+        scene.add(stageRoot);
+
+        // 柔和舞台聚光与动态能量点光
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+        keyLight.position.set(4, 6, 5);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.PointLight(0x00f0ff, 2.8, 12);
+        rimLight.position.set(-3, 2, 3);
+        scene.add(rimLight);
+
+        // 脉冲触发时向外高速扩散的 3D 能量冲击光环
+        const pulseWaveGeo = new THREE.TorusGeometry(1.0, 0.035, 16, 96);
+        const pulseWaveMat = new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending
+        });
+        const pulseWaveRing = new THREE.Mesh(pulseWaveGeo, pulseWaveMat);
+        pulseWaveRing.rotation.x = Math.PI * 0.5;
+        scene.add(pulseWaveRing);
+
+        // 共享高级物理材质库（液态玻璃 + 拉丝暗黑钛 + 曜石金属 + 镀金触点）
+        const sharedGlassMat = new THREE.MeshPhysicalMaterial({
+          color: 0xf4fbff,
+          transmission: 0.93,
+          opacity: 1.0,
+          transparent: true,
+          ior: 1.52,
+          thickness: 1.9,
+          roughness: 0.05,
+          metalness: 0.0,
+          iridescence: 1.0,
+          iridescenceIOR: 1.38,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.04,
+          attenuationColor: new THREE.Color('#00F0FF'),
+          attenuationDistance: 3.2,
+          envMapIntensity: 2.4
+        });
+
+        const darkTitaniumMat = new THREE.MeshStandardMaterial({
+          color: 0x162032,
+          metalness: 0.92,
+          roughness: 0.22,
+          envMapIntensity: 2.3
+        });
+
+        const obsidianAlloyMat = new THREE.MeshPhysicalMaterial({
+          color: 0x0b1120,
+          metalness: 0.86,
+          roughness: 0.18,
+          clearcoat: 0.75,
+          clearcoatRoughness: 0.1,
+          envMapIntensity: 2.1
+        });
+
+        const goldPinMat = new THREE.MeshStandardMaterial({
+          color: 0xfbbf24,
+          metalness: 0.95,
+          roughness: 0.18,
+          envMapIntensity: 2.4
+        });
+
+        const emissiveMaterials = [];
+        function makeEmissiveMat(hex, intensity = 2.4) {
+          const m = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            emissive: new THREE.Color(hex),
+            emissiveIntensity: intensity,
+            roughness: 0.15
+          });
+          m.userData.baseIntensity = intensity;
+          emissiveMaterials.push(m);
+          return m;
+        }
+
+        // 为任意可拆解子部件注册基准位与爆炸位移向量
+        function registerExplodable(obj, offsetVec) {
+          obj.userData.basePos = obj.position.clone();
+          obj.userData.explodeOffset = offsetVec.clone();
+          return obj;
+        }
+
+        const models = [];
+
+        /* ---- 模型 0：3D 光子芯片模组 (Photonic Chip Module) ---- */
+        function createPhotonicChip() {
+          const group = new THREE.Group();
+          const cyanEmit = makeEmissiveMat('#00F0FF', 2.6);
+          const pinkEmit = makeEmissiveMat('#FF2A85', 2.0);
+
+          // 1. 底层精密钛硅封装基板
+          const basePlate = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 2.6), darkTitaniumMat);
+          basePlate.position.y = -0.36;
+          registerExplodable(basePlate, new THREE.Vector3(0, -0.78, 0));
+          group.add(basePlate);
+
+          // 2. 四周镀金微引脚阵列（分 4 组沿外法线拆解展开）
+          const pinBanks = [
+            { dir: new THREE.Vector3(0.65, -0.25, 0), rotY: 0, sideX: 1.32, sideZ: 0 },
+            { dir: new THREE.Vector3(-0.65, -0.25, 0), rotY: 0, sideX: -1.32, sideZ: 0 },
+            { dir: new THREE.Vector3(0, -0.25, 0.65), rotY: Math.PI * 0.5, sideX: 0, sideZ: 1.32 },
+            { dir: new THREE.Vector3(0, -0.25, -0.65), rotY: Math.PI * 0.5, sideX: 0, sideZ: -1.32 }
+          ];
+          const pinGeo = new THREE.BoxGeometry(0.16, 0.05, 0.07);
+          pinBanks.forEach((bank) => {
+            const bankGroup = new THREE.Group();
+            for (let i = -4; i <= 4; i++) {
+              const p = new THREE.Mesh(pinGeo, goldPinMat);
+              if (bank.sideX !== 0) p.position.set(bank.sideX, -0.34, i * 0.24);
+              else {
+                p.rotation.y = bank.rotY;
+                p.position.set(i * 0.24, -0.34, bank.sideZ);
+              }
+              bankGroup.add(p);
+            }
+            registerExplodable(bankGroup, bank.dir);
+            group.add(bankGroup);
+          });
+
+          // 3. 中央硅光计算核心与 4 颗 HBM 光子芯粒 + 发光高速光子总线矩阵
+          const dieLayer = new THREE.Group();
+          const centerDie = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.14, 1.12), obsidianAlloyMat);
+          dieLayer.add(centerDie);
+
+          const hbmOffsets = [[-0.82, -0.52], [-0.82, 0.52], [0.82, -0.52], [0.82, 0.52]];
+          hbmOffsets.forEach(([hx, hz]) => {
+            const hbm = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.12, 0.72), darkTitaniumMat);
+            hbm.position.set(hx, -0.02, hz);
+            dieLayer.add(hbm);
+          });
+
+          // 纵横交错发光光子波导电路
+          for (let k = -3; k <= 3; k++) {
+            const busX = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.028, 0.028), k % 2 === 0 ? cyanEmit : pinkEmit);
+            busX.position.set(0, 0.08, k * 0.15);
+            dieLayer.add(busX);
+
+            const busZ = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.028, 2.15), cyanEmit);
+            busZ.position.set(k * 0.15, 0.085, 0);
+            dieLayer.add(busZ);
+          }
+          dieLayer.position.y = -0.14;
+          registerExplodable(dieLayer, new THREE.Vector3(0, 0.12, 0));
+          group.add(dieLayer);
+
+          // 4. 精密金属导热中框
+          const midFrame = new THREE.Group();
+          const barA = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.1, 0.14), darkTitaniumMat);
+          barA.position.z = 1.11;
+          const barB = barA.clone();
+          barB.position.z = -1.11;
+          const barC = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 2.08), darkTitaniumMat);
+          barC.position.x = 1.11;
+          const barD = barC.clone();
+          barD.position.x = -1.11;
+          midFrame.add(barA, barB, barC, barD);
+          midFrame.position.y = 0.08;
+          registerExplodable(midFrame, new THREE.Vector3(0, 0.55, 0));
+          group.add(midFrame);
+
+          // 5. 悬浮倒角液态玻璃散热封盖 (Liquid Glass Heatspreader Lid)
+          const glassLidGroup = new THREE.Group();
+          const lidGeo = new THREE.CylinderGeometry(1.52, 1.66, 0.28, 4);
+          lidGeo.rotateY(Math.PI * 0.25);
+          const glassLid = new THREE.Mesh(lidGeo, sharedGlassMat);
+          glassLidGroup.add(glassLid);
+
+          // 玻璃顶盖四角钛金属对位铆钉
+          [[-0.95, -0.95], [-0.95, 0.95], [0.95, -0.95], [0.95, 0.95]].forEach(([cx, cz]) => {
+            const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.31, 16), goldPinMat);
+            stud.position.set(cx, 0, cz);
+            glassLidGroup.add(stud);
+          });
+          glassLidGroup.position.y = 0.34;
+          registerExplodable(glassLidGroup, new THREE.Vector3(0, 1.12, 0));
+          group.add(glassLidGroup);
+
+          group.rotation.set(0.38, -0.55, 0);
+          return {
+            group,
+            tick: (t) => {
+              const ex = dieLayer.userData.explodeProgress || 0;
+              dieLayer.position.y = dieLayer.userData.basePos.y + dieLayer.userData.explodeOffset.y * ex + Math.sin(t * 2.2) * 0.015;
+            }
+          };
+        }
+
+        /* ---- 模型 1：3D 光学色散三棱镜 (Optical Dispersion Prism) ---- */
+        function createDispersionPrism() {
+          const group = new THREE.Group();
+
+          // 1. 中央厚壁高折射液态玻璃三棱镜
+          const prismCoreGroup = new THREE.Group();
+          const prismGeo = new THREE.CylinderGeometry(1.38, 1.38, 1.95, 3, 1);
+          const prismMesh = new THREE.Mesh(prismGeo, sharedGlassMat);
+          prismCoreGroup.add(prismMesh);
+
+          // 内部发光焦散棱芯
+          const innerCoreMat = makeEmissiveMat('#FFFFFF', 2.2);
+          const innerPrism = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 1.75, 3), innerCoreMat);
+          prismCoreGroup.add(innerPrism);
+          registerExplodable(prismCoreGroup, new THREE.Vector3(0, 0, 0));
+          group.add(prismCoreGroup);
+
+          // 2. 上下精密拉丝钛三角端盖（拆解时沿 ±Y 轴分离）
+          const topCap = new THREE.Mesh(new THREE.CylinderGeometry(1.44, 1.44, 0.14, 3), darkTitaniumMat);
+          topCap.position.y = 1.06;
+          registerExplodable(topCap, new THREE.Vector3(0, 0.88, 0));
+          group.add(topCap);
+
+          const botCap = new THREE.Mesh(new THREE.CylinderGeometry(1.44, 1.44, 0.14, 3), darkTitaniumMat);
+          botCap.position.y = -1.06;
+          registerExplodable(botCap, new THREE.Vector3(0, -0.88, 0));
+          group.add(botCap);
+
+          // 3. 左侧四维模态输入能量光束 (青/紫/粉/绿)
+          const inputBeamsGroup = new THREE.Group();
+          const inputColors = ['#00F0FF', '#A855F7', '#FF2A85', '#00FFA3'];
+          inputColors.forEach((hex, idx) => {
+            const yOff = (idx - 1.5) * 0.34;
+            const beamMat = makeEmissiveMat(hex, 2.8);
+            const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.65, 12), beamMat);
+            beam.rotation.z = Math.PI * 0.5 - 0.12;
+            beam.position.set(-1.55, yOff, 0);
+            inputBeamsGroup.add(beam);
+          });
+          registerExplodable(inputBeamsGroup, new THREE.Vector3(-0.92, 0, 0));
+          group.add(inputBeamsGroup);
+
+          // 4. 右侧折射展开的统一光谱矩阵与悬浮棱晶碎片
+          const spectrumGroup = new THREE.Group();
+          const specPalette = ['#00F0FF', '#38BDF8', '#818CF8', '#C084FC', '#FF2A85', '#00FFA3'];
+          specPalette.forEach((hex, idx) => {
+            const spread = (idx - 2.5) * 0.22;
+            const bladeMat = makeEmissiveMat(hex, 2.5);
+            const blade = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.045, 0.16), bladeMat);
+            blade.position.set(1.52, spread * 1.15, spread * 0.35);
+            blade.rotation.z = spread * 0.38;
+            spectrumGroup.add(blade);
+          });
+          registerExplodable(spectrumGroup, new THREE.Vector3(0.95, 0, 0));
+          group.add(spectrumGroup);
+
+          group.rotation.set(0.24, -0.35, 0);
+          return {
+            group,
+            tick: (t) => {
+              innerPrism.scale.setScalar(0.92 + Math.sin(t * 3.2) * 0.1);
+            }
+          };
+        }
+
+        /* ---- 模型 2：3D 精密陀螺仪星盘 (Neural Gyroscope Astrolabe) ---- */
+        function createGyroscopeAstrolabe() {
+          const group = new THREE.Group();
+          const violetEmit = makeEmissiveMat('#C084FC', 2.8);
+          const cyanEmit = makeEmissiveMat('#00F0FF', 2.6);
+
+          // 1. 外层带精密刻度铆钉的拉丝钛万向环
+          const outerGimbal = new THREE.Group();
+          const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.085, 20, 96), darkTitaniumMat);
+          outerGimbal.add(outerRing);
+          for (let i = 0; i < 12; i++) {
+            const ang = (i / 12) * Math.PI * 2;
+            const notch = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.22, 0.14), i % 3 === 0 ? cyanEmit : goldPinMat);
+            notch.position.set(Math.cos(ang) * 1.82, Math.sin(ang) * 1.82, 0);
+            notch.rotation.z = ang;
+            outerGimbal.add(notch);
+          }
+          registerExplodable(outerGimbal, new THREE.Vector3(0, 0, -0.85));
+          group.add(outerGimbal);
+
+          // 2. 中层厚壁液态玻璃折射万向环
+          const midGimbal = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.11, 24, 96), sharedGlassMat);
+          registerExplodable(midGimbal, new THREE.Vector3(0, 0.55, 0.15));
+          group.add(midGimbal);
+
+          // 3. 内层高亮度量子紫发光万向环
+          const innerGimbal = new THREE.Mesh(new THREE.TorusGeometry(0.96, 0.05, 18, 84), violetEmit);
+          registerExplodable(innerGimbal, new THREE.Vector3(0, -0.55, 0.45));
+          group.add(innerGimbal);
+
+          // 4. 中央多面体量子核（内发光十二面体 + 液态玻璃折射外壳）
+          const quantumCoreGroup = new THREE.Group();
+          const corePoly = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), cyanEmit);
+          const coreShell = new THREE.Mesh(new THREE.IcosahedronGeometry(0.64, 1), sharedGlassMat);
+          quantumCoreGroup.add(corePoly, coreShell);
+          registerExplodable(quantumCoreGroup, new THREE.Vector3(0, 0, 0.95));
+          group.add(quantumCoreGroup);
+
+          return {
+            group,
+            tick: (t) => {
+              outerGimbal.rotation.z = t * 0.22;
+              midGimbal.rotation.x = t * 0.52 + 0.6;
+              midGimbal.rotation.y = t * 0.34;
+              innerGimbal.rotation.y = -t * 0.78;
+              innerGimbal.rotation.x = Math.sin(t * 0.6) * 0.8;
+              corePoly.rotation.y = t * 0.9;
+              const pulse = 1.0 + Math.sin(t * 3.4) * 0.08;
+              corePoly.scale.setScalar(pulse);
+            }
+          };
+        }
+
+        /* ---- 模型 3：3D 磁吸模块化魔方核心 (3×3×3 Autonomous Magnetic Matrix) ---- */
+        function createMagneticMatrix() {
+          const group = new THREE.Group();
+          const emeraldEmit = makeEmissiveMat('#00FFA3', 2.8);
+          const cyanEmit = makeEmissiveMat('#00F0FF', 2.4);
+
+          const cubes = [];
+          const cubeGeo = new THREE.BoxGeometry(0.54, 0.54, 0.54);
+          const seamGeo = new THREE.BoxGeometry(0.56, 0.04, 0.56);
+          const spacing = 0.64;
+
+          for (let ix = -1; ix <= 1; ix++) {
+            for (let iy = -1; iy <= 1; iy++) {
+              for (let iz = -1; iz <= 1; iz++) {
+                const isCenter = ix === 0 && iy === 0 && iz === 0;
+                const cell = new THREE.Group();
+                cell.position.set(ix * spacing, iy * spacing, iz * spacing);
+
+                if (isCenter) {
+                  // 中心高能反应核 + 三轴贯穿能量总线
+                  const reactor = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.58, 0.58), emeraldEmit);
+                  const busX = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.07, 0.07), cyanEmit);
+                  const busY = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.1, 0.07), emeraldEmit);
+                  const busZ = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 2.1), cyanEmit);
+                  cell.add(reactor, busX, busY, busZ);
+                  registerExplodable(cell, new THREE.Vector3(0, 0, 0));
+                } else {
+                  const manhattan = Math.abs(ix) + Math.abs(iy) + Math.abs(iz);
+                  const useGlass = manhattan === 2;
+                  const block = new THREE.Mesh(cubeGeo, useGlass ? sharedGlassMat : obsidianAlloyMat);
+                  cell.add(block);
+                  if (!useGlass) {
+                    const seam = new THREE.Mesh(seamGeo, (ix + iy + iz) % 2 === 0 ? emeraldEmit : cyanEmit);
+                    cell.add(seam);
+                  }
+                  const explodeDir = new THREE.Vector3(ix, iy, iz).multiplyScalar(0.62);
+                  registerExplodable(cell, explodeDir);
+                  cell.userData.gridCoord = { ix, iy, iz, manhattan };
+                  cubes.push(cell);
+                }
+                group.add(cell);
+              }
+            }
+          }
+
+          group.rotation.set(0.45, 0.62, 0);
+          return {
+            group,
+            tick: (t) => {
+              // 算法呼吸波纹：外围微模块沿各自法线轻微脉动重组
+              cubes.forEach((c, idx) => {
+                const { ix, iy, iz } = c.userData.gridCoord;
+                const wave = Math.max(0, Math.sin(t * 2.4 - idx * 0.35)) * 0.085;
+                const ex = c.userData.explodeProgress || 0;
+                c.position.set(
+                  c.userData.basePos.x + c.userData.explodeOffset.x * ex + ix * wave,
+                  c.userData.basePos.y + c.userData.explodeOffset.y * ex + iy * wave,
+                  c.userData.basePos.z + c.userData.explodeOffset.z * ex + iz * wave
+                );
+              });
+            },
+            usesCustomWavePosition: true
+          };
+        }
+
+        models.push(
+          createPhotonicChip(),
+          createDispersionPrism(),
+          createGyroscopeAstrolabe(),
+          createMagneticMatrix()
+        );
+
+        models.forEach((m, idx) => {
+          m.group.visible = idx === 0;
+          stageRoot.add(m.group);
+        });
+
+        // 4 大特性元数据配置
+        const FEATURE_SPECS = [
+          {
+            code: 'SPEC // PHOTONIC CHIP MODULE v2.5',
+            mat: 'Liquid Quartz + Ti-6Al-4V',
+            val: 'TTFT 11.8ms · 485 tok/s',
+            accent: '#00F0FF',
+            secondary: '#7B2CBF',
+            metricBurst: () => `${(485 + Math.random() * 14).toFixed(1)} tok/s`
+          },
+          {
+            code: 'SPEC // OMNI-DISPERSION PRISM',
+            mat: 'High-IOR Crown Glass (n=1.58)',
+            val: '4-Modality Zero-Loss Alignment',
+            accent: '#FF2A85',
+            secondary: '#00F0FF',
+            metricBurst: () => '99.94% ALIGNED'
+          },
+          {
+            code: 'SPEC // NEURAL GYROSCOPE ASTROLABE',
+            mat: '3-Axis Gimbal + Quantum Core',
+            val: 'Self-Verifying DAG · 94.8% AIME',
+            accent: '#C084FC',
+            secondary: '#00F0FF',
+            metricBurst: () => '95.2% VERIFIED'
+          },
+          {
+            code: 'SPEC // AUTONOMOUS MAGNETIC MATRIX',
+            mat: '27-Node Obsidian & Liquid Glass',
+            val: 'Parallel Sandbox · 86.4% SWE',
+            accent: '#00FFA3',
+            secondary: '#3B82F6',
+            metricBurst: () => '27/27 NODES ACTIVE'
+          }
+        ];
+
+        const stageState = {
+          activeIdx: 0,
+          exploded: false,
+          explodeProgress: 0,
+          isDragging: false,
+          lastX: 0,
+          lastY: 0,
+          velX: 0,
+          velY: 0.005,
+          hoverX: 0,
+          hoverY: 0
+        };
+
+        // 应用爆炸拆解位移因子到当前所有模型子部件
+        function applyExplodeFactor(factor) {
+          stageState.explodeProgress = factor;
+          models.forEach((m) => {
+            m.group.traverse((child) => {
+              if (child.userData && child.userData.basePos && child.userData.explodeOffset) {
+                child.userData.explodeProgress = factor;
+                if (!m.usesCustomWavePosition) {
+                  child.position.set(
+                    child.userData.basePos.x + child.userData.explodeOffset.x * factor,
+                    child.userData.basePos.y + child.userData.explodeOffset.y * factor,
+                    child.userData.basePos.z + child.userData.explodeOffset.z * factor
+                  );
+                }
+              }
+            });
+          });
+        }
+
+        // 切换右侧 3D 实物模型（缩放旋转 + 光学闪光 + 极光色系联动）
+        const flashEl = document.getElementById('stage-optical-flash');
+        const codeEl = document.getElementById('stage-model-code');
+        const dotEl = document.getElementById('stage-status-dot');
+        const matEl = document.getElementById('stage-telemetry-mat');
+        const valEl = document.getElementById('stage-telemetry-val');
+        const featureCards = document.querySelectorAll('.feature-select-card');
+
+        function selectFeatureModel(idx) {
+          if (idx === stageState.activeIdx || !models[idx]) return;
+          const prevModel = models[stageState.activeIdx].group;
+          const nextModel = models[idx].group;
+          stageState.activeIdx = idx;
+          NeonState.activeFeatureIdx = idx;
+
+          const spec = FEATURE_SPECS[idx];
+          featureCards.forEach((c, cIdx) => c.classList.toggle('is-active', cIdx === idx));
+
+          // 同步更新 HUD 遥测与全局极光背景色调
+          if (codeEl) codeEl.textContent = spec.code;
+          if (matEl) matEl.textContent = spec.mat;
+          if (valEl) {
+            valEl.textContent = spec.val;
+            valEl.style.color = spec.accent;
+          }
+          if (dotEl) {
+            dotEl.style.backgroundColor = spec.accent;
+            dotEl.style.boxShadow = `0 0 12px ${spec.accent}`;
+          }
+          rimLight.color.set(spec.accent);
+          sharedGlassMat.attenuationColor.set(spec.accent);
+          pulseWaveMat.color.set(spec.accent);
+          syncGlobalSpectrum(spec.accent, spec.secondary);
+
+          // 舞台光学闪光过渡
+          if (flashEl && !prefersReducedMotion) {
+            flashEl.style.opacity = '0.85';
+            setTimeout(() => { flashEl.style.opacity = '0'; }, 220);
+          }
+
+          if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+            gsap.to(prevModel.scale, {
+              x: 0.45, y: 0.45, z: 0.45,
+              duration: 0.18,
+              ease: 'power2.in',
+              onComplete: () => {
+                prevModel.visible = false;
+                prevModel.scale.setScalar(1);
+                nextModel.visible = true;
+                nextModel.scale.setScalar(0.52);
+                stageState.velY = 0.045;
+                gsap.to(nextModel.scale, {
+                  x: 1, y: 1, z: 1,
+                  duration: 0.55,
+                  ease: 'back.out(1.4)'
+                });
+              }
+            });
+          } else {
+            prevModel.visible = false;
+            nextModel.visible = true;
+          }
+        }
+
+        featureCards.forEach((card) => {
+          card.addEventListener('click', () => {
+            const idx = parseInt(card.getAttribute('data-feature-idx') || '0', 10);
+            selectFeatureModel(idx);
+          });
+        });
+
+        /* ---- 物理交互 1：360° 自由阻尼拖拽检视 + 悬停微倾跟随 ---- */
+        canvas.addEventListener('pointerdown', (e) => {
+          stageState.isDragging = true;
+          stageState.lastX = e.clientX;
+          stageState.lastY = e.clientY;
+          try { canvas.setPointerCapture(e.pointerId); } catch {}
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (stageState.isDragging) {
+            const dx = e.clientX - stageState.lastX;
+            const dy = e.clientY - stageState.lastY;
+            stageState.lastX = e.clientX;
+            stageState.lastY = e.clientY;
+            stageState.velY = dx * 0.0085;
+            stageState.velX = dy * 0.0085;
+            stageRoot.rotation.y += stageState.velY;
+            stageRoot.rotation.x = Math.max(-1.1, Math.min(1.1, stageRoot.rotation.x + stageState.velX));
+          } else {
+            // 悬停重力微倾计算（不读取 getBoundingClientRect，直接利用 offsetX/offsetY 零布局开销）
+            const w = canvas.clientWidth || 1;
+            const h = canvas.clientHeight || 1;
+            stageState.hoverX = ((e.offsetY / h) - 0.5) * 0.22;
+            stageState.hoverY = ((e.offsetX / w) - 0.5) * 0.22;
+          }
+        });
+
+        function endStageDrag(e) {
+          stageState.isDragging = false;
+          try { canvas.releasePointerCapture(e.pointerId); } catch {}
+        }
+        canvas.addEventListener('pointerup', endStageDrag);
+        canvas.addEventListener('pointercancel', endStageDrag);
+        canvas.addEventListener('pointerleave', () => {
+          stageState.hoverX = 0;
+          stageState.hoverY = 0;
+        });
+
+        /* ---- 物理交互 2：「爆炸拆解视图 (Exploded View)」切换 ---- */
+        const explodeBtn = document.getElementById('btn-explode-view');
+        const explodeLabel = document.getElementById('explode-btn-label');
+        const assemblyBadge = document.getElementById('stage-assembly-state');
+
+        if (explodeBtn) {
+          explodeBtn.addEventListener('click', () => {
+            stageState.exploded = !stageState.exploded;
+            explodeBtn.classList.toggle('is-toggled', stageState.exploded);
+            if (explodeLabel) explodeLabel.textContent = stageState.exploded ? '合拢磁吸结构' : '爆炸拆解视图';
+            if (assemblyBadge) {
+              assemblyBadge.textContent = stageState.exploded ? 'EXPLODED VIEW' : 'LOCKED ASSEMBLY';
+            }
+
+            const targetVal = stageState.exploded ? 1.0 : 0.0;
+            if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+              gsap.to(stageState, {
+                explodeProgress: targetVal,
+                duration: stageState.exploded ? 0.72 : 0.55,
+                ease: stageState.exploded ? 'back.out(1.45)' : 'expo.out',
+                onUpdate: () => applyExplodeFactor(stageState.explodeProgress)
+              });
+            } else {
+              applyExplodeFactor(targetVal);
+            }
+          });
+        }
+
+        /* ---- 物理交互 3：「触发能量脉冲 (Trigger Pulse)」联动反馈 ---- */
+        const triggerPulseBtn = document.getElementById('btn-trigger-pulse');
+        if (triggerPulseBtn) {
+          triggerPulseBtn.addEventListener('click', () => {
+            const activeSpec = FEATURE_SPECS[stageState.activeIdx];
+
+            // 1. 模型物理加速旋转与弹性回弹冲击
+            stageState.velY += 0.18;
+            if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+              gsap.fromTo(stageRoot.scale,
+                { x: 1.14, y: 1.14, z: 1.14 },
+                { x: 1, y: 1, z: 1, duration: 0.68, ease: 'elastic.out(1, 0.42)' }
+              );
+
+              // 2. 内部所有发光微电路亮度瞬间飙升 3.8 倍后平滑回落
+              emissiveMaterials.forEach((mat) => {
+                gsap.fromTo(mat,
+                  { emissiveIntensity: mat.userData.baseIntensity * 3.8 },
+                  { emissiveIntensity: mat.userData.baseIntensity, duration: 0.85, ease: 'power2.out' }
+                );
+              });
+
+              // 3. 释放向外高速扩散的 3D 光环冲击波
+              pulseWaveRing.scale.setScalar(0.45);
+              pulseWaveMat.opacity = 0.95;
+              gsap.to(pulseWaveRing.scale, { x: 3.6, y: 3.6, z: 3.6, duration: 0.78, ease: 'expo.out' });
+              gsap.to(pulseWaveMat, { opacity: 0, duration: 0.78, ease: 'power2.out' });
+            }
+
+            // 4. 联动触发左侧对应液态玻璃卡片扫光与指标数值跳动
+            const activeCard = document.querySelector(`.feature-select-card[data-feature-idx="${stageState.activeIdx}"]`);
+            if (activeCard) {
+              activeCard.classList.remove('pulse-sweep-flash');
+              void activeCard.offsetWidth;
+              activeCard.classList.add('pulse-sweep-flash');
+              setTimeout(() => activeCard.classList.remove('pulse-sweep-flash'), 780);
+            }
+            const metricEl = document.getElementById(`feat-metric-${stageState.activeIdx}`);
+            if (metricEl && activeSpec) {
+              metricEl.textContent = activeSpec.metricBurst();
+            }
+          });
+        }
+
+        // 画布自适应清晰度
+        function resizeStageCanvas() {
+          const w = canvas.clientWidth || 600;
+          const h = canvas.clientHeight || 360;
+          const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2.0);
+          renderer.setPixelRatio(dpr);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / Math.max(1, h);
+          camera.updateProjectionMatrix();
+        }
+        window.addEventListener('resize', resizeStageCanvas, { passive: true });
+
+        // IntersectionObserver 严格离屏自动暂停渲染循环，杜绝多 Canvas GPU 抢占
+        let isStageVisible = false;
+        let stageRafId = 0;
+        const stageClock = new THREE.Clock();
+
+        function renderStageLoop() {
+          if (!isStageVisible || document.hidden) {
+            stageRafId = 0;
+            return;
+          }
+          stageRafId = requestAnimationFrame(renderStageLoop);
+
+          const t = stageClock.getElapsedTime();
+
+          if (!stageState.isDragging) {
+            // 惯性阻尼衰减并平滑衔接自动展示自转与悬停倾角
+            stageState.velX *= 0.92;
+            stageState.velY *= 0.92;
+            const autoSpin = prefersReducedMotion ? 0 : 0.0042;
+            stageRoot.rotation.y += stageState.velY + autoSpin;
+            const targetRotX = stageState.hoverX;
+            stageRoot.rotation.x += (targetRotX - stageRoot.rotation.x) * 0.08 + stageState.velX;
+          }
+
+          const activeModelObj = models[stageState.activeIdx];
+          if (activeModelObj && activeModelObj.tick && !prefersReducedMotion) {
+            activeModelObj.tick(t);
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        function ensureStageRunning() {
+          if (isStageVisible && !document.hidden && !stageRafId) {
+            resizeStageCanvas();
+            stageClock.getDelta();
+            stageRafId = requestAnimationFrame(renderStageLoop);
+          }
+        }
+
+        const stageObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            isStageVisible = entry.isIntersecting;
+            if (isStageVisible) ensureStageRunning();
+          });
+        }, { rootMargin: '80px', threshold: 0.02 });
+        stageObserver.observe(stagePod);
+
+        document.addEventListener('visibilitychange', ensureStageRunning);
+      }
+
+      initFeatures3DShowcase();
+
+      /* ==========================================================================
+         7. 开场跃迁加载转场 + GSAP 紧致阻尼 ScrollTrigger 电影级转场 (scrub <= 0.2)
+         ========================================================================== */
+      function initPreloaderAndScrollTransitions() {
+        const preloader = document.getElementById('preloader');
+        const percentEl = document.getElementById('preloader-percent');
+        const ringOuter = document.getElementById('preloader-ring-outer');
+        const barEl = document.getElementById('preloader-bar');
+        const statusEl = document.getElementById('preloader-status');
+
+        if (typeof gsap === 'undefined') {
+          if (preloader) preloader.style.display = 'none';
+          return;
+        }
+
+        gsap.set('.hero-stagger', { opacity: 0, y: 24 });
+
+        const counter = { val: 0 };
+        const tl = gsap.timeline({
+          onComplete: () => {
+            if (preloader) preloader.style.display = 'none';
+            refreshViewportMetrics();
+            document.querySelectorAll('#hero-section [data-scramble]').forEach((el) => {
+              scrambleTextElement(el, 600);
+            });
+          }
+        });
+
+        tl.to(counter, {
+          val: 100,
+          duration: prefersReducedMotion ? 0.2 : 1.15,
+          ease: 'power3.inOut',
+          onUpdate: () => {
+            const v = Math.round(counter.val);
+            if (percentEl) percentEl.textContent = String(v).padStart(2, '0');
+            if (barEl) barEl.style.width = v + '%';
+            if (ringOuter) ringOuter.style.strokeDashoffset = String(440 - (440 * v) / 100);
+            if (statusEl && v > 65) statusEl.textContent = 'LIQUID OPTICAL CORE ONLINE // READY';
+          }
+        })
+        .to(preloader, {
+          duration: prefersReducedMotion ? 0.15 : 0.68,
+          ease: 'expo.inOut',
+          onStart: () => {
+            NeonState.cameraZ = NeonState.baseCameraZ * 0.62;
+            gsap.to(NeonState, { cameraZ: NeonState.baseCameraZ, duration: 1.05, ease: 'expo.out' });
+          },
+          onUpdate: function () {
+            const p = this.progress() * 138;
+            const mask = `radial-gradient(circle at 50% 50%, transparent ${p}%, black ${p + 8}%)`;
+            preloader.style.webkitMaskImage = mask;
+            preloader.style.maskImage = mask;
+          }
+        })
+        .to('.hero-stagger', {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: 'power3.out'
+        }, '-=0.45');
+
+        if (typeof ScrollTrigger === 'undefined' || prefersReducedMotion) return;
+        gsap.registerPlugin(ScrollTrigger);
+
+        // A. 首屏固定视口“穿越液态玻璃核心”转场（紧致 scrub: 0.2，指哪停哪不发粘）
+        const warpTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#hero-section',
+            start: 'top top',
+            end: '+=95%',
+            pin: true,
+            scrub: 0.2,
+            onUpdate: (self) => {
+              const p = self.progress;
+              NeonState.morphState = p;
+              NeonState.warpBurst = Math.sin(p * Math.PI) * 0.95;
+              NeonState.cameraZ = NeonState.baseCameraZ - Math.sin(p * Math.PI) * (NeonState.baseCameraZ * 0.64);
+            }
+          }
+        });
+
+        warpTl
+          .to('#hero-content', {
+            scale: 1.32,
+            opacity: 0,
+            filter: 'blur(10px)',
+            ease: 'power2.in',
+            duration: 0.75
+          }, 0)
+          .to('#hero-scroll-cue', { opacity: 0, duration: 0.2 }, 0)
+          .to('#warp-radial-overlay', { opacity: 1, duration: 0.45, yoyo: true, repeat: 1 }, 0.08)
+          .to('#warp-hud-badge', { opacity: 1, scale: 1.04, duration: 0.35, yoyo: true, repeat: 1 }, 0.2);
+
+        // B. 后续章节驱动粒子形态重组：矩阵 (1) -> 光速隧道 (2) -> 地平线光弧 (3)
+        ScrollTrigger.create({
+          trigger: '#benchmark-section',
+          start: 'top 82%',
+          end: 'bottom 30%',
+          scrub: 0.2,
+          onUpdate: (self) => { NeonState.morphState = 1 + self.progress; }
+        });
+
+        ScrollTrigger.create({
+          trigger: '#footer-cta',
+          start: 'top 85%',
+          end: 'bottom bottom',
+          scrub: 0.2,
+          onUpdate: (self) => { NeonState.morphState = 2 + self.progress; }
+        });
+
+        // Pin 创建完成后同步更新最大文档滚动高度，确保 HUD 滚动百分比精准抵达 100%
+        ScrollTrigger.addEventListener('refresh', refreshViewportMetrics);
+        refreshViewportMetrics();
+
+        // C. 章节横向霓虹光束扫屏 (Light Sweep)
+        document.querySelectorAll('.section-light-sweep').forEach((sweep) => {
+          const beam = sweep.querySelector('.sweep-beam');
+          if (!beam) return;
+          gsap.fromTo(beam,
+            { left: '-35%' },
+            {
+              left: '135%',
+              duration: 1.15,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: sweep,
+                start: 'top 88%',
+                toggleActions: 'play none none reverse'
+              }
+            }
+          );
+        });
+
+        // D. 章节元素自然入场 (power3.out)
+        gsap.from('.feature-select-card', {
+          opacity: 0,
+          y: 32,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '#features-section', start: 'top 76%' }
+        });
+
+        // E. 性能基准区光柱充能、数值递增与雷达图展开
+        ScrollTrigger.create({
+          trigger: '#benchmark-section',
+          start: 'top 74%',
+          once: true,
+          onEnter: () => {
+            document.querySelectorAll('.bench-bar-fill').forEach((bar, idx) => {
+              gsap.to(bar, {
+                width: bar.getAttribute('data-width'),
+                duration: 1.25,
+                delay: idx * 0.1,
+                ease: 'power3.out'
+              });
+            });
+
+            document.querySelectorAll('.bench-num').forEach((numEl, idx) => {
+              const target = parseFloat(numEl.getAttribute('data-target') || '0');
+              const decimals = parseInt(numEl.getAttribute('data-decimals') || '0', 10);
+              const obj = { val: 0 };
+              gsap.to(obj, {
+                val: target,
+                duration: 1.3,
+                delay: idx * 0.1,
+                ease: 'power3.out',
+                onUpdate: () => { numEl.textContent = obj.val.toFixed(decimals); }
+              });
+            });
+
+            const radarPoly = document.getElementById('radar-neon-poly');
+            if (radarPoly) {
+              const finalPts = radarPoly.getAttribute('data-final-points').split(' ').map((p) => p.split(',').map(Number));
+              const animObj = { t: 0 };
+              gsap.to(animObj, {
+                t: 1,
+                duration: 1.25,
+                ease: 'elastic.out(1, 0.68)',
+                onUpdate: () => {
+                  const pts = finalPts.map(([x, y]) => {
+                    const cx = 150 + (x - 150) * animObj.t;
+                    const cy = 150 + (y - 150) * animObj.t;
+                    return `${cx.toFixed(1)},${cy.toFixed(1)}`;
+                  }).join(' ');
+                  radarPoly.setAttribute('points', pts);
+                }
+              });
+            }
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', initPreloaderAndScrollTransitions);
+
+      /* ==========================================================================
+         8. “NEON PULSE” 多模态交互演示台（液态水滴切换 + 打字机流式推演 + 离屏自动暂停画布）
+         ========================================================================== */
+      const PULSE_MODES = {
+        logic: {
+          tag: 'DEEP REASONING',
+          title: 'neon://engine/deep-reasoning-v2.5',
+          accent: '#00F0FF',
+          secondary: '#7B2CBF',
+          ttft: '11ms',
+          speed: '492 tok/s',
+          prompt: '推演任务：在不中断全球百万并发 WebSocket 会话的前提下，设计零停机量子密钥轮换协议并验证边界死锁。',
+          output: `[THOUGHT GRAPH // 4 PARALLEL BRANCHES VERIFIED]\n1. 双缓冲纪元槽 (Dual-Epoch Keyring)：网关节点同时维护 Epoch[N] 与 Epoch[N+1] 椭圆曲线临时公钥。\n2. 无锁平滑切换：通过帧头部 2-bit KeyEpoch 标识实现单包级原子解密路由，消除全局互斥锁等待。\n3. 形式化死锁校验：经 TLA+ 状态空间穷举（12,480 状态），零循环等待路径。\n→ 结论：切换过程 P99.9 延迟波动 < 0.4ms，吞吐零跌落。`
+        },
+        vision: {
+          tag: 'REALTIME VISION',
+          title: 'neon://engine/omni-spatial-vision',
+          accent: '#FF2A85',
+          secondary: '#00F0FF',
+          ttft: '14ms',
+          speed: '446 tok/s',
+          prompt: '视频流输入 [4K@60fps]：实时解析高速机械臂抓取透明光学棱镜时的折射偏移与碰撞安全裕度。',
+          output: `[SPATIAL TELEMETRY // FRAME #0842 LOCKED]\n• 目标检测：高折射率石英三棱镜 (折射率 n≈1.458)，姿态角 Roll +14.2°, Pitch -3.8°\n• 深度补偿：修正透明材质激光点云伪影 +6.4mm，重构真实几何包围盒\n• 运动学预测：距夹爪接触剩余 185ms，建议切向减速 12% 以保证零微裂纹夹持。`
+        },
+        code: {
+          tag: 'LIGHTNING CODE',
+          title: 'neon://engine/shader-architect-pro',
+          accent: '#C084FC',
+          secondary: '#00F0FF',
+          ttft: '10ms',
+          speed: '538 tok/s',
+          prompt: '工程指令：编写一段高性能 GLSL 片元着色器函数，计算带色散折射的霓虹等离子体能量场。',
+          output: `vec3 neonPlasmaField(vec2 uv, float time) {\n  vec2 p = uv * 2.0 - 1.0;\n  float wave = sin(p.x * 6.0 + time * 2.4) * cos(p.y * 6.0 - time * 1.8);\n  float ring = abs(length(p) - 0.55 + wave * 0.08);\n  // RGB 光学色散微偏移折射\n  vec3 glow = vec3(0.012, 0.018, 0.026) / max(ring, 0.004);\n  return glow * vec3(0.0, 0.94, 1.0) + pow(glow.bgr, vec3(1.35)) * 0.45;\n}`
+        },
+        audio: {
+          tag: 'NATIVE AUDIO STREAM',
+          title: 'neon://engine/full-duplex-voice',
+          accent: '#00FFA3',
+          secondary: '#3B82F6',
+          ttft: '12ms',
+          speed: 'REALTIME 24kHz',
+          prompt: '原生全双工语音流：捕捉用户轻微犹豫语气，实时共情打断并切换低语速声学韵律解答。',
+          output: `[PROSODY & ACOUSTIC STREAM // 48ms FRAME LATENCY]\n• 声学感知：检测到句尾基频微降 (F0: 168Hz → 142Hz) 与 320ms 思考停顿\n• 韵律规划：启用 [Calm-Empathetic] 声线张量，语速动态下调至 0.92x\n• 合成输出：“别担心，我们已经锁定了内存泄漏所在的异步协程栈，现在一步步带你修复它……”`
+        }
+      };
+
+      let typewriterTimer = null;
+      const pulseStage = document.getElementById('pulse-stage');
+      const pulseIndicator = document.getElementById('pulse-tab-indicator');
+      const pulsePromptText = document.getElementById('pulse-prompt-text');
+      const pulseOutputStream = document.getElementById('pulse-output-stream');
+      const pulseModalityTag = document.getElementById('pulse-modality-tag');
+      const pulseTerminalTitle = document.getElementById('pulse-terminal-title');
+      const pulseTtft = document.getElementById('pulse-ttft');
+      const pulseSpeed = document.getElementById('pulse-speed');
+
+      function startTypewriter(text) {
+        if (typewriterTimer) clearInterval(typewriterTimer);
+        if (!pulseOutputStream) return;
+        if (prefersReducedMotion) {
+          pulseOutputStream.textContent = text;
+          return;
+        }
+        pulseOutputStream.textContent = '';
+        const chars = Array.from(text);
+        let idx = 0;
+        typewriterTimer = setInterval(() => {
+          idx += 3;
+          pulseOutputStream.textContent = chars.slice(0, idx).join('');
+          if (idx >= chars.length) {
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+          }
+        }, 16);
+      }
+
+      function syncPulseIndicatorGeometry() {
+        const activeBtn = document.querySelector(`.pulse-mode-btn[data-mode="${NeonState.activePulseMode}"]`);
+        if (activeBtn && pulseIndicator) {
+          pulseIndicator.style.transform = `translateY(${activeBtn.offsetTop - 12}px)`;
+          pulseIndicator.style.height = `${activeBtn.offsetHeight}px`;
+        }
+      }
+
+      function switchPulseMode(modeKey, clickedBtn) {
+        const cfg = PULSE_MODES[modeKey];
+        if (!cfg) return;
+        NeonState.activePulseMode = modeKey;
+
+        if (clickedBtn && pulseIndicator) {
+          pulseIndicator.style.transform = `translateY(${clickedBtn.offsetTop - 12}px)`;
+          pulseIndicator.style.height = `${clickedBtn.offsetHeight}px`;
+          const rgb = hexToRgbArray(cfg.accent);
+          pulseIndicator.style.background = `linear-gradient(135deg, rgba(255,255,255,0.20), rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.22))`;
+          pulseIndicator.style.borderColor = `rgba(255, 255, 255, 0.58)`;
+        }
+
+        syncGlobalSpectrum(cfg.accent, cfg.secondary);
+        if (pulseStage) pulseStage.classList.add('pulse-stage-hidden');
+
+        setTimeout(() => {
+          if (pulseTerminalTitle) pulseTerminalTitle.textContent = cfg.title;
+          if (pulseTtft) pulseTtft.textContent = cfg.ttft;
+          if (pulseSpeed) pulseSpeed.textContent = cfg.speed;
+          if (pulsePromptText) pulsePromptText.textContent = cfg.prompt;
+          if (pulseModalityTag) {
+            pulseModalityTag.textContent = cfg.tag;
+            pulseModalityTag.style.color = cfg.accent;
+            const rgb = hexToRgbArray(cfg.accent);
+            pulseModalityTag.style.backgroundColor = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.18)`;
+          }
+          if (pulseStage) pulseStage.classList.remove('pulse-stage-hidden');
+          startTypewriter(cfg.output);
+        }, prefersReducedMotion ? 10 : 180);
+      }
+
+      const modeButtons = document.querySelectorAll('.pulse-mode-btn');
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchPulseMode(btn.getAttribute('data-mode'), btn));
+      });
+
+      const replayBtn = document.getElementById('btn-replay-pulse');
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          const cfg = PULSE_MODES[NeonState.activePulseMode];
+          if (cfg) startTypewriter(cfg.output);
+        });
+      }
+
+      if (modeButtons.length > 0) {
+        startTypewriter(PULSE_MODES.logic.output);
+        if (pulsePromptText) pulsePromptText.textContent = PULSE_MODES.logic.prompt;
+        requestAnimationFrame(syncPulseIndicatorGeometry);
+        window.addEventListener('resize', syncPulseIndicatorGeometry, { passive: true });
+      }
+
+      // 终端专属可视化小画布（同样通过 IntersectionObserver 离屏暂停）
+      function initPulseWidgetCanvas() {
+        const canvas = document.getElementById('pulse-widget-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let frame = 0;
+        let isVisible = false;
+        let rafId = 0;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = (canvas.clientWidth || 400) * dpr;
+          canvas.height = (canvas.clientHeight || 96) * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        function renderWidget() {
+          if (!isVisible || document.hidden) {
+            rafId = 0;
+            return;
+          }
+          rafId = requestAnimationFrame(renderWidget);
+          const w = canvas.clientWidth || 400;
+          const h = canvas.clientHeight || 96;
+          ctx.clearRect(0, 0, w, h);
+
+          const [r, g, b] = NeonState.accentRGB;
+          const mode = NeonState.activePulseMode;
+
+          if (mode === 'audio') {
+            const bars = 40;
+            const gap = w / bars;
+            for (let i = 0; i < bars; i++) {
+              const amp = (Math.sin(i * 0.45 + frame * 0.12) * 0.5 + 0.5) * (Math.cos(i * 0.2 - frame * 0.08) * 0.4 + 0.6);
+              const bh = Math.max(6, amp * (h * 0.76));
+              ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${0.4 + amp * 0.6})`;
+              ctx.fillRect(i * gap + 3, (h - bh) / 2, Math.max(2, gap - 5), bh);
+            }
+          } else if (mode === 'vision') {
+            const scanX = (frame * 2.5) % w;
+            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.24)`;
+            ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += 32) {
+              ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            const bx = w * 0.5 - 55 + Math.sin(frame * 0.04) * 30;
+            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.95)`;
+            ctx.lineWidth = 1.6;
+            ctx.strokeRect(bx, h * 0.18, 110, h * 0.64);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.14)`;
+            ctx.fillRect(bx, h * 0.18, 110, h * 0.64);
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.moveTo(scanX, 0); ctx.lineTo(scanX, h); ctx.stroke();
+          } else if (mode === 'code') {
+            const cx = w * 0.5;
+            const cy = h * 0.5;
+            for (let k = 1; k <= 5; k++) {
+              const rad = 10 + k * 14 + Math.sin(frame * 0.08 + k) * 4;
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${0.88 - k * 0.13})`;
+              ctx.lineWidth = 1.6;
+              ctx.ellipse(cx, cy, rad * 2.2, rad * 0.65, Math.sin(frame * 0.02) * 0.2, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          } else {
+            const nodes = 7;
+            const stepX = w / (nodes + 1);
+            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.5)`;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            for (let i = 1; i <= nodes; i++) {
+              const x = i * stepX;
+              const y = h * 0.5 + Math.sin(i * 1.3 + frame * 0.06) * (h * 0.25);
+              if (i === 1) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            for (let i = 1; i <= nodes; i++) {
+              const x = i * stepX;
+              const y = h * 0.5 + Math.sin(i * 1.3 + frame * 0.06) * (h * 0.25);
+              ctx.beginPath();
+              ctx.fillStyle = i === ((Math.floor(frame / 14) % nodes) + 1) ? '#FFFFFF' : `rgb(${r}, ${g}, ${b})`;
+              ctx.arc(x, y, 4.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          if (!prefersReducedMotion) frame++;
+        }
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            isVisible = e.isIntersecting;
+            if (isVisible && !rafId) {
+              resize();
+              rafId = requestAnimationFrame(renderWidget);
+            }
+          });
+        }, { threshold: 0.05 });
+        io.observe(canvas);
+      }
+      initPulseWidgetCanvas();
+
+      /* ==========================================================================
+         9. 开发者极速 API 区块（Python / TypeScript / cURL 切换 + 一键复制 + 模拟 SSE）
+         ========================================================================== */
+      const SDK_SNIPPETS = {
+        python: {
+          raw: `from google import genai
+from google.genai import types
+
+client = genai.Client(api_key="NEON_API_KEY")
+
+# 毫秒级流式调用 Gemini Neon 2.5 全模态引擎
+for chunk in client.models.generate_content_stream(
+    model="gemini-neon-2.5",
+    contents=["解析架构瓶颈并输出零停机优化补丁", video_stream],
+    config=types.GenerateContentConfig(thinking_budget="adaptive", temperature=0.2)
+):
+    print(chunk.text, end="", flush=True)`,
+          html: `<span class="text-neonPink">from</span> <span class="text-sky-300">google</span> <span class="text-neonPink">import</span> genai
+<span class="text-neonPink">from</span> <span class="text-sky-300">google.genai</span> <span class="text-neonPink">import</span> types
+
+client = genai.Client(api_key=<span class="text-neonEmerald">"NEON_API_KEY"</span>)
+
+<span class="text-slate-400"># 毫秒级流式调用 Gemini Neon 2.5 全模态引擎</span>
+<span class="text-neonPink">for</span> chunk <span class="text-neonPink">in</span> client.models.generate_content_stream(
+    model=<span class="text-neonEmerald">"gemini-neon-2.5"</span>,
+    contents=[<span class="text-neonEmerald">"解析架构瓶颈并输出零停机优化补丁"</span>, video_stream],
+    config=types.GenerateContentConfig(thinking_budget=<span class="text-neonEmerald">"adaptive"</span>, temperature=<span class="text-neonCyan">0.2</span>)
+):
+    <span class="text-purple-300">print</span>(chunk.text, end=<span class="text-neonEmerald">""</span>, flush=<span class="text-neonCyan">True</span>)`
+        },
+        typescript: {
+          raw: `import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({ apiKey: process.env.NEON_API_KEY });
+
+const stream = await ai.models.generateContentStream({
+  model: "gemini-neon-2.5",
+  contents: "构建实时 WebGL 粒子神经拓扑着色器并附带性能剖析",
+  config: { thinkingConfig: { thinkingBudget: 1024 } }
+});
+
+for await (const chunk of stream) {
+  process.stdout.write(chunk.text);
+}`,
+          html: `<span class="text-neonPink">import</span> { GoogleGenAI } <span class="text-neonPink">from</span> <span class="text-neonEmerald">"@google/genai"</span>;
+
+<span class="text-neonPink">const</span> ai = <span class="text-neonPink">new</span> <span class="text-sky-300">GoogleGenAI</span>({ apiKey: process.env.NEON_API_KEY });
+
+<span class="text-neonPink">const</span> stream = <span class="text-neonPink">await</span> ai.models.<span class="text-purple-300">generateContentStream</span>({
+  model: <span class="text-neonEmerald">"gemini-neon-2.5"</span>,
+  contents: <span class="text-neonEmerald">"构建实时 WebGL 粒子神经拓扑着色器并附带性能剖析"</span>,
+  config: { thinkingConfig: { thinkingBudget: <span class="text-neonCyan">1024</span> } }
+});
+
+<span class="text-neonPink">for await</span> (<span class="text-neonPink">const</span> chunk <span class="text-neonPink">of</span> stream) {
+  process.stdout.<span class="text-purple-300">write</span>(chunk.text);
+}`
+        },
+        curl: {
+          raw: `curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-neon-2.5:streamGenerateContent?alt=sse" \\
+  -H "Content-Type: application/json" \\
+  -H "x-goog-api-key: $NEON_API_KEY" \\
+  -d '{
+    "contents": [{"parts": [{"text": "使用一句话总结光学稀疏混合专家模型的延迟优势"}]}],
+    "generationConfig": {"temperature": 0.15}
+  }'`,
+          html: `<span class="text-neonCyan">curl</span> <span class="text-neonEmerald">"https://generativelanguage.googleapis.com/v1beta/models/gemini-neon-2.5:streamGenerateContent?alt=sse"</span> \\
+  -H <span class="text-neonEmerald">"Content-Type: application/json"</span> \\
+  -H <span class="text-neonEmerald">"x-goog-api-key: $NEON_API_KEY"</span> \\
+  -d <span class="text-amber-200">'{
+    "contents": [{"parts": [{"text": "使用一句话总结光学稀疏混合专家模型的延迟优势"}]}],
+    "generationConfig": {"temperature": 0.15}
+  }'</span>`
+        }
+      };
+
+      let currentSdk = 'python';
+      const sdkCodeBlock = document.getElementById('sdk-code-block');
+      const sdkTabs = document.querySelectorAll('.sdk-tab');
+
+      function renderSdkCode(lang) {
+        currentSdk = lang;
+        if (sdkCodeBlock && SDK_SNIPPETS[lang]) {
+          sdkCodeBlock.innerHTML = SDK_SNIPPETS[lang].html;
+        }
+        sdkTabs.forEach((tab) => {
+          const active = tab.getAttribute('data-sdk') === lang;
+          tab.classList.toggle('is-toggled', active);
+          tab.classList.toggle('text-white', active);
+          tab.classList.toggle('text-slate-200', !active);
+        });
+      }
+      renderSdkCode('python');
+
+      sdkTabs.forEach((tab) => {
+        tab.addEventListener('click', () => renderSdkCode(tab.getAttribute('data-sdk')));
+      });
+
+      const copyBtn = document.getElementById('btn-copy-code');
+      const copyBtnText = document.getElementById('copy-btn-text');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const raw = SDK_SNIPPETS[currentSdk]?.raw || '';
+          try {
+            await navigator.clipboard.writeText(raw);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = raw;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          if (copyBtnText) copyBtnText.textContent = '✓ 复制成功';
+          copyBtn.classList.add('is-toggled');
+          setTimeout(() => {
+            if (copyBtnText) copyBtnText.textContent = '复制代码';
+            copyBtn.classList.remove('is-toggled');
+          }, 1800);
+        });
+      }
+
+      const mockApiBtn = document.getElementById('btn-mock-api');
+      const mockDrawer = document.getElementById('api-mock-drawer');
+      const mockOutput = document.getElementById('api-mock-output');
+      if (mockApiBtn && mockDrawer && mockOutput) {
+        mockApiBtn.addEventListener('click', () => {
+          mockDrawer.classList.remove('hidden');
+          mockOutput.textContent = '';
+          const sseLines = [
+            `data: {"model":"gemini-neon-2.5","ttft_ms":11.4,"thought_tokens":64}`,
+            `data: {"delta":"光学稀疏路由仅激活 6.2% 核心参数，结合光子投机并行验证，"}`,
+            `data: {"delta":"在保持万亿级知识密度的同时实现 485 tok/s 瞬时流式输出。"}`,
+            `data: [DONE] // usage: { prompt_tokens: 28, completion_tokens: 49, total_ms: 112.6 }`
+          ];
+          let idx = 0;
+          const timer = setInterval(() => {
+            if (idx < sseLines.length) {
+              mockOutput.textContent += (idx > 0 ? '\n' : '') + sseLines[idx];
+              idx++;
+            } else {
+              clearInterval(timer);
+            }
+          }, 180);
+        });
+      }
+
+      /* ==========================================================================
+         10. 底部申请令牌表单 & 技术白皮书液态玻璃模态框
+         ========================================================================== */
+      const earlyForm = document.getElementById('early-access-form');
+      const emailInput = document.getElementById('early-access-email');
+      const keyResultBox = document.getElementById('api-key-result');
+      const tokenValEl = document.getElementById('generated-token-value');
+      const copyTokenBtn = document.getElementById('btn-copy-token');
+
+      if (earlyForm && emailInput && keyResultBox && tokenValEl) {
+        earlyForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = emailInput.value.trim();
+          if (!email) return;
+          const randPart = Array.from({ length: 24 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+          tokenValEl.textContent = `NEON-SBX-${randPart.slice(0, 8)}-${randPart.slice(8, 16)}-${randPart.slice(16)}`;
+          keyResultBox.classList.remove('hidden');
+          emailInput.value = '';
+        });
+      }
+
+      if (copyTokenBtn && tokenValEl) {
+        copyTokenBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(tokenValEl.textContent || '');
+            copyTokenBtn.textContent = '已复制 ✓';
+            setTimeout(() => { copyTokenBtn.textContent = '复制令牌'; }, 1600);
+          } catch {}
+        });
+      }
+
+      const wpModal = document.getElementById('whitepaper-modal');
+      const openWpBtn = document.getElementById('btn-open-whitepaper');
+      const footerOpenWpBtn = document.getElementById('footer-open-whitepaper');
+      const closeWpBtn = document.getElementById('btn-close-whitepaper');
+      const tryWpBtn = document.getElementById('btn-whitepaper-try');
+
+      function openWhitepaper() {
+        if (!wpModal) return;
+        wpModal.classList.remove('hidden');
+        wpModal.classList.add('flex');
+      }
+      function closeWhitepaper() {
+        if (!wpModal) return;
+        wpModal.classList.add('hidden');
+        wpModal.classList.remove('flex');
+      }
+
+      if (openWpBtn) openWpBtn.addEventListener('click', openWhitepaper);
+      if (footerOpenWpBtn) footerOpenWpBtn.addEventListener('click', openWhitepaper);
+      if (closeWpBtn) closeWpBtn.addEventListener('click', closeWhitepaper);
+      if (wpModal) {
+        wpModal.addEventListener('click', (e) => {
+          if (e.target === wpModal) closeWhitepaper();
+        });
+      }
+      if (tryWpBtn) {
+        tryWpBtn.addEventListener('click', () => {
+          closeWhitepaper();
+          const pulseSec = document.getElementById('pulse-section');
+          if (pulseSec) pulseSec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeWhitepaper();
+      });
+    })();
+  </script>
+</body>
+</html>
